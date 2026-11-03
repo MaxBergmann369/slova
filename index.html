@@ -99,6 +99,14 @@ nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:12px 0 14px
 .palgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
 .palkachel{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:1.5px solid var(--frost);border-radius:14px;padding:14px 8px;cursor:pointer;text-align:center}
 .palkachel:hover{border-color:var(--gzhel)}
+.palkachel.palfaellig{border-color:var(--kalina);border-width:2px}
+.palpruefbox{background:var(--card);border:2px solid var(--kalina);border-radius:14px;padding:14px;margin:4px 0 14px;text-align:center}
+.palpruefbox .sub{margin:6px 0 10px}
+.palleiter{display:flex;justify-content:center;gap:6px;margin:14px 0 6px;flex-wrap:wrap}
+.pl-s{min-width:30px;padding:4px 6px;border-radius:8px;border:1.5px solid var(--frost);font-size:13px;opacity:.6}
+.pl-s.pl-ok{background:var(--birch-soft);border-color:var(--birch);opacity:.9}
+.pl-s.pl-jetzt{border-color:var(--gzhel);border-width:2px;font-weight:700;opacity:1}
+.palhome{border-color:var(--kalina)!important;font-weight:600}
 .palkachel.paldurch{border-color:var(--birch);background:var(--birch-soft)}
 .pk-ic{font-size:1.8rem;line-height:1.2}
 .pk-t{font-family:var(--serif);font-weight:700;font-size:1.05rem}
@@ -3342,6 +3350,13 @@ function stauBilanz(){
 function quitSession(){save(true);sess=null;renderHome()}
 
 /* ================= Ansichten ================= */
+/* Sind Orte zur Prüfung dran, wird der Knopf auffällig. */
+function palHomeKnopf(){
+  const f=palFaellig();
+  return f.length
+    ?'<br><button class="btn-ghost palhome" onclick="startPalPruef(\''+f[0].id+'\')">🏛️🔔 Gedächtnispalast · '+f.length+' '+(f.length===1?'Ort':'Orte')+' prüfen</button>'
+    :'<br><button class="btn-ghost" onclick="renderPalast()">🏛️ Gedächtnispalast · 8 Wörter pro Ort</button>';
+}
 function renderHome(){
   const{due,fresh}=buildQueue();
   const probN=allWords().filter(w=>isProblem(S.prog[w.i])).length;
@@ -3360,7 +3375,7 @@ function renderHome(){
     if(due.length>=20)inner+='<br><button class="btn-ghost" onclick="startRueckstand()">🧹 Nur Rückstand abbauen ('+Math.min(due.length,RUECK_RUNDE)+' von '+due.length+')</button>';
     inner+='<br><button class="btn-ghost" onclick="renderPaare()">🔍 Minimalpaare · мать ≠ мат</button>';
     inner+='<br><button class="btn-ghost" onclick="renderWurzel()">🌱 Wurzel-Training · woher kommt das Wort?</button>';
-    inner+='<br><button class="btn-ghost" onclick="renderPalast()">🏛️ Gedächtnispalast · 8 Wörter pro Ort</button>';
+    inner+=palHomeKnopf();
     inner+='<br><button class="btn-ghost" onclick="renderNach()">🗣️ Nachsprechen · laut, mit Prüfung</button>';
     inner+='<br><button class="btn-ghost" onclick="renderRadio()">📻 Audio-Modus (freihändig)</button>';
   }else{
@@ -3375,7 +3390,7 @@ function renderHome(){
     if(festN)inner+='<br><button class="btn-ghost" onclick="startFest()">🔨 Festigen · schreiben statt anklicken</button>';
     inner+='<br><button class="btn-ghost" onclick="renderPaare()">🔍 Minimalpaare · мать ≠ мат</button>';
     inner+='<br><button class="btn-ghost" onclick="renderWurzel()">🌱 Wurzel-Training · woher kommt das Wort?</button>';
-    inner+='<br><button class="btn-ghost" onclick="renderPalast()">🏛️ Gedächtnispalast · 8 Wörter pro Ort</button>';
+    inner+=palHomeKnopf();
     inner+='<br><button class="btn-ghost" onclick="renderNach()">🗣️ Nachsprechen · laut, mit Prüfung</button>';
     inner+='<br><button class="btn-ghost" onclick="renderRadio()">📻 Audio-Modus (freihändig)</button>';
   }
@@ -5124,20 +5139,44 @@ function palKarte(r){
   return _palIdx[normRu(r)]||null;
 }
 function palWoerter(sz){return sz.st.map(x=>palKarte(x[1]))}
+/* Abstände der Szenen-Prüfung in Tagen: jede saubere Prüfung verdoppelt. */
+const PAL_STUFEN=[1,2,4,8,16,32,64];
+function palDatum(t,n){const x=new Date(t+'T12:00:00');x.setDate(x.getDate()+n);return dstr(x)}
+function palTage(f){return Math.round((new Date(f+'T12:00:00')-new Date(todayStr()+'T12:00:00'))/864e5)}
+/* Eintrag eines gelernten Orts; ältere Einträge ohne Stufe bekommen sie hier. */
+function palEintrag(id){
+  const e=(S.szenen||{})[id];
+  if(e&&e.st===undefined){e.st=0;e.f=palDatum(e.d,PAL_STUFEN[0])}
+  return e||null;
+}
+function palFaellig(){
+  const t=todayStr();
+  return SZENEN.filter(sz=>{const e=palEintrag(sz.id);return e&&e.f<=t&&palWoerter(sz).every(Boolean)});
+}
+function palWann(f){
+  const n=palTage(f);
+  return n<=0?'heute':n===1?'morgen':'in '+n+' Tagen';
+}
 function palStand(sz){
   const ws=palWoerter(sz).filter(Boolean);
   return{gelernt:ws.filter(w=>S.prog[w.i]).length,ges:ws.length,durch:(S.szenen||{})[sz.id]};
 }
 function renderPalast(){
   sess=null;quiz=null;wsess=null;palS=null;
+  const t=todayStr(),faellig=palFaellig();
   const kacheln=SZENEN.map(sz=>{
-    const st=palStand(sz),d=st.durch;
-    return '<button class="palkachel'+(d?' paldurch':'')+'" onclick="startPalast(\''+sz.id+'\')">'+
+    const st=palStand(sz),d=palEintrag(sz.id),dran=d&&d.f<=t;
+    /* Fällig: Klick prüft. Gelernt, aber nicht dran: Klick prägt neu ein. */
+    return '<button class="palkachel'+(dran?' palfaellig':d?' paldurch':'')+'" onclick="'+(dran?'startPalPruef':'startPalast')+'(\''+sz.id+'\')">'+
       '<span class="pk-ic">'+sz.ic+'</span>'+
       '<span class="pk-t">'+acc(esc(sz.t))+'</span>'+
       '<span class="pk-d">'+esc(sz.de)+'</span>'+
-      '<span class="pk-s">'+(d?'✓ '+d.rueck+'/8 rückwärts':st.gelernt+'/8 gelernt')+'</span></button>';
+      '<span class="pk-s">'+(dran?'🔔 heute prüfen':d?'Stufe '+(d.st+1)+' · '+palWann(d.f):st.gelernt+'/8 gelernt')+'</span></button>';
   }).join('');
+  const pruefBox=faellig.length?
+    '<div class="palpruefbox"><b>🔔 '+faellig.length+' '+(faellig.length===1?'Ort ist':'Orte sind')+' heute zur Prüfung dran</b>'+
+    '<div class="sub">'+faellig.map(sz=>sz.ic+' '+esc(sz.de)).join(' · ')+'</div>'+
+    '<button class="btn btn-primary" onclick="startPalPruef(\''+faellig[0].id+'\')">Prüfung starten</button></div>':'';
   $('#view-lernen').innerHTML='<div class="hero"><div class="done-mark">🏛️</div>'+
     '<div class="due-line">Gedächtnispalast</div>'+
     '<div class="sub" style="text-align:left;margin-top:12px;line-height:1.6">'+
@@ -5146,7 +5185,10 @@ function renderPalast(){
     '<b>1. Einprägen</b> – du gehst den Rundgang ab und legst jedes Wort an seine Station.<br>'+
     '<b>2. Rundgang</b> – welches Wort lag wo?<br>'+
     '<b>3. Rückweg</b> – rückwärts, und diesmal tippst du.<br><br>'+
-    '💡 Am besten wirkt ein Ort, den du <b>wirklich kennst</b>: Stell dir bei der Küche deine eigene Küche vor.</div></div>'+
+    '💡 Am besten wirkt ein Ort, den du <b>wirklich kennst</b>: Stell dir bei der Küche deine eigene Küche vor.<br><br>'+
+    '🔔 <b>Prüfung:</b> Ein gelernter Ort kommt nach <b>1 · 2 · 4 · 8 · 16 · 32 · 64</b> Tagen wieder. Dann gehst du ihn ohne Auswahl ab und tippst jedes Wort. '+
+    'Sauber abgegangen heisst nächste Stufe, gestolpert heisst gleicher Abstand nochmal, verloren heisst zurück auf einen Tag.</div></div>'+
+    pruefBox+
     '<div class="palgrid">'+kacheln+'</div>'+
     '<div style="text-align:center"><button class="btn-ghost" onclick="renderHome()">Zurück zum Lernen</button></div>';
 }
@@ -5158,6 +5200,16 @@ function startPalast(id){
   sess=null;quiz=null;wsess=null;
   palS={sz,ws,phase:'ein',i:0,q:[],hinOk:0,hinFalsch:{},rueckOk:0,tipp:{},rueckFalsch:{},karten:0,
          bild:Math.floor(Math.random()*PAL_BILD.length)};
+  palRender();
+}
+/* Prüfung eines gelernten Orts: keine Einprägephase, keine Auswahl. */
+function startPalPruef(id){
+  const sz=SZENEN.find(x=>x.id===id);
+  if(!sz||!palEintrag(id)){renderPalast();return}
+  const ws=palWoerter(sz);
+  if(ws.some(w=>!w)){renderPalast();return}
+  sess=null;quiz=null;wsess=null;
+  palS={sz,ws,phase:'rueck',pruef:true,i:0,q:[0,1,2,3,4,5,6,7],hinOk:0,hinFalsch:{},rueckOk:0,tipp:{},rueckFalsch:{},karten:0,bild:0};
   palRender();
 }
 /* Die acht Stationen als Punkte: wo bin ich auf dem Rundgang? */
@@ -5205,7 +5257,7 @@ function palWeiter(){
   palS.i++;
   if(palS.phase==='hin'&&palS.i>=palS.q.length){
     palS.phase='rueck';palS.q=[7,6,5,4,3,2,1,0];palS.i=0;
-  }else if(palS.phase==='rueck'&&palS.i>=palS.q.length){palFertig();return}
+  }else if(palS.phase==='rueck'&&palS.i>=palS.q.length){if(palS.pruef)palPruefFertig();else palFertig();return}
   palRender();
 }
 /* --- Schritt 2: Rundgang – welches Wort lag hier? --- */
@@ -5244,10 +5296,11 @@ function palWahl(j){
 function palRueckweg(){
   const k=palS.q[palS.i],ort=palS.sz.st[k][0];
   palS.antwort=false;
-  $('#view-lernen').innerHTML=palKopf(palS.i+1,8,'3 · Rückweg')+
+  const e=palS.pruef?palEintrag(palS.sz.id):null;
+  $('#view-lernen').innerHTML=palKopf(palS.i+1,8,palS.pruef?'🔔 Prüfung · Stufe '+(e.st+1):'3 · Rückweg')+
     palPunkte(k)+
     '<div class="palort">📍 Station '+(k+1)+' · '+esc(ort)+'</div>'+
-    '<div class="qlabel">Rückwärts zurück – tippe das Wort, das hier liegt:</div>'+
+    '<div class="qlabel">'+(palS.pruef?'Geh den Rundgang im Kopf ab – was liegt hier?':'Rückwärts zurück – tippe das Wort, das hier liegt:')+'</div>'+
     '<div id="paltipp"></div>'+
     '<div class="type-row"><input id="palInp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="по-русски …">'+
     '<button class="check-btn" onclick="palPruefen()">Prüfen</button></div>'+
@@ -5299,7 +5352,8 @@ function palFertig(){
   });
   if(!S.szenen)S.szenen={};
   const alt=S.szenen[ps.sz.id];
-  S.szenen[ps.sz.id]={d:t,hin:ps.hinOk,rueck:ps.rueckOk,n:(alt&&alt.n||0)+1};
+  S.szenen[ps.sz.id]={d:t,hin:ps.hinOk,rueck:ps.rueckOk,n:(alt&&alt.n||0)+1,
+    st:alt&&alt.st!==undefined?alt.st:0,f:alt&&alt.f?alt.f:addDays(PAL_STUFEN[0])};
   actMark('palast');
   save(true);
   const naechste=SZENEN.find(x=>!(S.szenen||{})[x.id]);
@@ -5313,8 +5367,54 @@ function palFertig(){
     '<div class="palroute pal-ende">'+ps.sz.st.map((x,k)=>'<span class="pe-st"><b>'+(k+1)+'</b> '+esc(x[0])+': '+acc(esc(ps.ws[k].r))+'</span>').join('')+'</div>'+
     (neu.length?'<div class="sub" style="text-align:left;margin-top:10px">📥 <b>'+neu.length+'</b> '+(neu.length===1?'Wort ist':'Wörter sind')+' neu im Zyklus und kommen ab morgen in der Wiederholung. Sie zählen zu deinen neuen Wörtern von heute.</div>':'')+
     '<div class="sub" style="text-align:left;margin-top:10px">🧠 Der eigentliche Trick kommt morgen: Geh den Rundgang einmal <b>ohne App</b> im Kopf ab – vorwärts und rückwärts. Was dann noch an seiner Station liegt, sitzt.</div>'+
+    '<div class="sub" style="text-align:left;margin-top:6px">🔔 Die App fragt den Ort <b>'+palWann(S.szenen[ps.sz.id].f)+'</b> ab – danach in wachsenden Abständen: 1 · 2 · 4 · 8 · 16 · 32 · 64 Tage.</div>'+
     (naechste?'<button class="btn btn-primary" onclick="startPalast(\''+naechste.id+'\')">Nächster Ort: '+naechste.ic+' '+esc(naechste.de)+'</button><br>':'')+
     '<button class="btn-ghost" onclick="startPalast(\''+ps.sz.id+'\')">Diesen Ort wiederholen</button><br>'+
+    '<button class="btn-ghost" onclick="renderPalast()">Alle Orte</button></div>';
+}
+
+/* --- Auswertung der Prüfung: Stufe hoch, halten oder zurück --- */
+function palPruefFertig(){
+  const ps=palS,e=palEintrag(ps.sz.id),vorher=e.st;
+  /* Sauber ist eine Station, die ohne Tipp und ohne Fehler kam. */
+  const sauber=ps.ws.filter((w,k)=>!ps.rueckFalsch[k]&&!ps.tipp[k]).length;
+  let urteil;
+  if(sauber>=7){e.st=Math.min(e.st+1,PAL_STUFEN.length-1);urteil='hoch'}
+  else if(sauber>=5)urteil='halten';
+  else{e.st=0;urteil='zurueck'}
+  e.f=addDays(PAL_STUFEN[e.st]);
+  e.p=todayStr();e.ps=sauber;e.pn=(e.pn||0)+1;
+  /* Was am Ort fehlte, kommt auch als einzelne Karte früher wieder. */
+  const verloren=[];
+  ps.ws.forEach((w,k)=>{
+    if(!ps.rueckFalsch[k])return;
+    verloren.push(w);
+    const pr=S.prog[w.i];
+    if(!pr)return;
+    pr.iv=Math.max(1,Math.round((pr.iv||1)/2));
+    if(!pr.d||pr.d>addDays(1))pr.d=addDays(1);
+    pr.w=(pr.w||0)+1;
+  });
+  actMark('palpruef');
+  save(true);
+  palS=null;
+  const naechste=palFaellig()[0];
+  const leiter='<div class="palleiter">'+PAL_STUFEN.map((n,j)=>
+    '<span class="pl-s'+(j<e.st?' pl-ok':'')+(j===e.st?' pl-jetzt':'')+'">'+n+'</span>').join('')+'</div>';
+  const text=urteil==='hoch'
+    ?(e.st>vorher?'Sauber abgegangen – eine Stufe höher.':'Sauber abgegangen – du bist schon auf der höchsten Stufe.')
+    :urteil==='halten'
+    ?'Ein paar Stationen haben gewackelt. Der Abstand bleibt gleich, der Ort kommt nochmal im selben Takt.'
+    :'Der Ort ist dir zum Teil entglitten. Er fängt wieder bei einem Tag an – präg ihn am besten gleich neu ein.';
+  $('#view-lernen').innerHTML='<div class="hero"><div class="done-mark">'+ps.sz.ic+'</div>'+
+    '<div class="due-line">'+acc(esc(ps.sz.t))+' · '+sauber+' / 8 sauber</div>'+
+    '<div class="sub">'+text+'</div>'+
+    leiter+
+    '<div class="sub">Nächste Prüfung: <b>'+palWann(e.f)+'</b>'+(PAL_STUFEN[e.st]>1?' ('+PAL_STUFEN[e.st]+' Tage)':'')+'</div>'+
+    '<div class="palroute pal-ende">'+ps.sz.st.map((x,k)=>'<span class="pe-st">'+(ps.rueckFalsch[k]?'✗':ps.tipp[k]?'💡':'✓')+' <b>'+(k+1)+'</b> '+esc(x[0])+': '+acc(esc(ps.ws[k].r))+'</span>').join('')+'</div>'+
+    (verloren.length?'<div class="sub" style="text-align:left;margin-top:10px">📥 '+verloren.map(w=>acc(esc(w.r))).join(', ')+' '+(verloren.length===1?'kommt':'kommen')+' morgen auch als Karte in СЛОВА́.</div>':'')+
+    (naechste?'<button class="btn btn-primary" onclick="startPalPruef(\''+naechste.id+'\')">Nächste Prüfung: '+naechste.ic+' '+esc(naechste.de)+'</button><br>':'')+
+    (urteil==='zurueck'?'<button class="'+(naechste?'btn-ghost':'btn btn-primary')+'" onclick="startPalast(\''+ps.sz.id+'\')">Ort neu einprägen</button><br>':'')+
     '<button class="btn-ghost" onclick="renderPalast()">Alle Orte</button></div>';
 }
 

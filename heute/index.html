@@ -386,6 +386,21 @@ function renderPlan(t,sl,gr,sk,se,seDue,slDue){
       (seNeu?' ('+seNeu+' hast du heute schon in СЕРИА́Л angefangen.)':'')+
       ' Heute: '+dSl+' von '+goal+' Karten.',
     ok:dSl>=goal,href:appLink('/slova/','russisch-vokabeltrainer.html'),btn:'Karten lernen'});
+  /* Gedächtnispalast: gelernte Orte kommen nach 1, 2, 4, 8 … Tagen zur
+     Prüfung. Ältere Einträge ohne Termin sind einen Tag nach dem Lernen dran. */
+  const palDran=Object.keys((sl&&sl.szenen)||{}).filter(id=>{
+    const e=sl.szenen[id];
+    if(!e)return false;
+    let f=e.f;
+    if(!f&&e.d){const x=new Date(e.d+'T12:00:00');x.setDate(x.getDate()+1);
+      f=x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+    return f&&f<=t;
+  }).length;
+  if(palDran||actSl.palpruef)steps.push({b:'slova',i:'🏛️',t:'Gedächtnispalast prüfen',
+    w:palDran
+      ?palDran+' '+(palDran===1?'Ort ist':'Orte sind')+' heute zur Prüfung dran. Geh den Rundgang ab und tipp jedes Wort – ein paar Minuten, und der Ort hält doppelt so lange.'
+      :'Alle fälligen Orte sind heute geprüft.',
+    ok:!palDran,href:appLink('/slova/','russisch-vokabeltrainer.html'),btn:'Orte prüfen'});
   steps.push({b:'lesen',i:'📖',t:'Eine Geschichte lesen',
     w:'Hier triffst du die Wörter im Zusammenhang wieder – das ist der Schritt, der aus Vokabeln Sprache macht. СКА́ЗКИ oder eine Kurzgeschichte in СЕРИА́Л.',
     ok:dSk>0||(act.story||0)>0,href:appLink('/slova/skazki/','skazki-lese-app.html'),btn:'Lesen'});
