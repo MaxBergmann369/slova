@@ -95,6 +95,25 @@ nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:12px 0 14px
 .card{background:var(--card);border:1px solid var(--frost);border-radius:var(--radius);padding:26px 22px;box-shadow:0 1px 2px rgba(20,24,31,.04)}
 .badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:22px}
 .chip{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.palspk{background:none;border:none;font-size:1.3rem;cursor:pointer;vertical-align:middle}
+.palgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.palkachel{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:1.5px solid var(--frost);border-radius:14px;padding:14px 8px;cursor:pointer;text-align:center}
+.palkachel:hover{border-color:var(--gzhel)}
+.palkachel.paldurch{border-color:var(--birch);background:var(--birch-soft)}
+.pk-ic{font-size:1.8rem;line-height:1.2}
+.pk-t{font-family:var(--serif);font-weight:700;font-size:1.05rem}
+.pk-d{font-size:12px;opacity:.75}
+.pk-s{font-size:11.5px;margin-top:4px;opacity:.85}
+.palroute{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;margin:6px 0 10px}
+.pr-d{width:24px;height:24px;border-radius:50%;background:var(--frost);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.pr-d.pr-jetzt{background:var(--gzhel);color:#fff;transform:scale(1.15)}
+.pr-l{width:10px;height:2px;background:var(--frost)}
+.palort{font-size:1.05rem;font-weight:700;margin:6px 0 4px}
+.palbild{font-size:3.2rem;line-height:1.3;margin:4px 0}
+.paltipp{font-size:13px;opacity:.8;margin:10px auto 4px;max-width:30em;line-height:1.5}
+.palopts{grid-template-columns:1fr 1fr}
+.pal-ende{flex-direction:column;align-items:flex-start;gap:4px;margin-top:12px;text-align:left}
+.pe-st{font-size:13.5px}
 .staubox{margin:14px 0 4px}
 .stau-z{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.2}
 .stau-z span{opacity:.45;font-size:1.3rem;margin:0 8px}
@@ -244,10 +263,10 @@ nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:12px 0 14px
 .cloze-sent{font-family:var(--serif);font-size:1.3rem;font-weight:600;text-align:center;margin:18px 0 2px;line-height:1.5}
 .cloze-de{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:6px}
 .type-row{display:flex;gap:8px;margin-top:12px}
-#typeInp{flex:1;min-width:0;border:1.5px solid var(--frost);border-radius:12px;padding:12px 14px;font-size:1.15rem;background:var(--card)}
-#typeInp:focus{outline:2px solid var(--gzhel);border-color:transparent}
-#typeInp.inp-ok{border-color:var(--birch);background:var(--birch-soft)}
-#typeInp.inp-no{border-color:var(--kalina);background:var(--kalina-soft)}
+#typeInp,#palInp{flex:1;min-width:0;border:1.5px solid var(--frost);border-radius:12px;padding:12px 14px;font-size:1.15rem;background:var(--card)}
+#typeInp:focus,#palInp:focus{outline:2px solid var(--gzhel);border-color:transparent}
+#typeInp.inp-ok,#palInp.inp-ok{border-color:var(--birch);background:var(--birch-soft)}
+#typeInp.inp-no,#palInp.inp-no{border-color:var(--kalina);background:var(--kalina-soft)}
 #typeInp.inp-fast{border-color:#e0a800;background:#fff8e1}
 .fb-fast{background:#fff8e1;color:#8a6100}
 .check-btn{background:var(--gzhel);color:#fff;border-radius:12px;padding:0 18px;font-weight:700}
@@ -3341,6 +3360,7 @@ function renderHome(){
     if(due.length>=20)inner+='<br><button class="btn-ghost" onclick="startRueckstand()">🧹 Nur Rückstand abbauen ('+Math.min(due.length,RUECK_RUNDE)+' von '+due.length+')</button>';
     inner+='<br><button class="btn-ghost" onclick="renderPaare()">🔍 Minimalpaare · мать ≠ мат</button>';
     inner+='<br><button class="btn-ghost" onclick="renderWurzel()">🌱 Wurzel-Training · woher kommt das Wort?</button>';
+    inner+='<br><button class="btn-ghost" onclick="renderPalast()">🏛️ Gedächtnispalast · 8 Wörter pro Ort</button>';
     inner+='<br><button class="btn-ghost" onclick="renderNach()">🗣️ Nachsprechen · laut, mit Prüfung</button>';
     inner+='<br><button class="btn-ghost" onclick="renderRadio()">📻 Audio-Modus (freihändig)</button>';
   }else{
@@ -3355,6 +3375,7 @@ function renderHome(){
     if(festN)inner+='<br><button class="btn-ghost" onclick="startFest()">🔨 Festigen · schreiben statt anklicken</button>';
     inner+='<br><button class="btn-ghost" onclick="renderPaare()">🔍 Minimalpaare · мать ≠ мат</button>';
     inner+='<br><button class="btn-ghost" onclick="renderWurzel()">🌱 Wurzel-Training · woher kommt das Wort?</button>';
+    inner+='<br><button class="btn-ghost" onclick="renderPalast()">🏛️ Gedächtnispalast · 8 Wörter pro Ort</button>';
     inner+='<br><button class="btn-ghost" onclick="renderNach()">🗣️ Nachsprechen · laut, mit Prüfung</button>';
     inner+='<br><button class="btn-ghost" onclick="renderRadio()">📻 Audio-Modus (freihändig)</button>';
   }
@@ -5079,6 +5100,222 @@ function wurzelNext(){
     '<div class="sub" style="text-align:left;margin-top:12px">Wurzeln lernt man nicht auswendig, sondern indem man sie wiedererkennt. Jede Runde macht das nächste unbekannte Wort ein Stück durchschaubarer.</div>'+
     '<button class="btn btn-primary" onclick="startWurzel()">Noch eine Runde</button><br>'+
     '<button class="btn-ghost" onclick="renderHome()">Zurück zum Lernen</button></div>';
+}
+
+/* ================= Gedächtnispalast =================
+   Acht Wörter, ein Ort, ein fester Rundgang. Das Gehirn merkt sich Orte
+   besser als Listen – wer weiss, dass der Kühlschrank an Station drei steht,
+   findet dort auch холоди́льник wieder. Drei Schritte: einprägen, Rundgang
+   (welches Wort lag wo?), Rückweg rückwärts und getippt. */
+const SZENEN=[{"id":"kueche","t":"Ку́хня","de":"Küche","ic":"🍳","st":[["an der Tür","ку́хня"],["auf dem Herd","плита́"],["im Kühlschrank","холоди́льник"],["auf der Anrichte","ча́йник"],["in der Spüle","посу́да"],["auf dem Schneidebrett","нож"],["auf dem Tisch","таре́лка"],["in der Schublade","ло́жка"]]},{"id":"bad","t":"Ва́нная","de":"Badezimmer","ic":"🛁","st":[["an der Tür","полоте́нце"],["über dem Waschbecken","зе́ркало"],["auf dem Waschbecken","мы́ло"],["im Zahnputzbecher","щётка"],["in der Dusche","душ"],["in der Wanne","ва́нна"],["an der Steckdose","фен"],["auf der Ablage","расчёска"]]},{"id":"schlaf","t":"Спа́льня","de":"Schlafzimmer","ic":"🛏️","st":[["an der Tür","шкаф"],["mitten im Raum","крова́ть"],["am Kopfende","поду́шка"],["auf dem Bett","одея́ло"],["auf dem Nachttisch","бу́дильник"],["neben dem Wecker","ла́мпа"],["am Fenster","окно́"],["unter der Decke","пижа́ма"]]},{"id":"wohn","t":"Гости́ная","de":"Wohnzimmer","ic":"🛋️","st":[["an der Tür","ковёр"],["an der Wand","карти́на"],["in der Ecke","дива́н"],["gegenüber dem Sofa","телеви́зор"],["im Regal","по́лка"],["neben dem Sofa","кре́сло"],["über dem Fernseher","часы́"],["auf dem Couchtisch","ва́за"]]},{"id":"kleider","t":"Шкаф с оде́ждой","de":"Kleiderschrank","ic":"👕","st":[["ganz oben","ша́пка"],["auf dem Bügel links","руба́шка"],["auf dem Bügel rechts","пла́тье"],["im mittleren Fach","сви́тер"],["im Hosenfach","брю́ки"],["daneben","ю́бка"],["in der Schublade","носки́"],["am Haken an der Tür","шарф"]]},{"id":"flur","t":"Прихо́жая","de":"Flur","ic":"🚪","st":[["an der Haustür","дверь"],["im Schloss","ключ"],["am Garderobenhaken","ку́ртка"],["im Schirmständer","зонт"],["auf dem Schuhregal","боти́нки"],["daneben","сапоги́"],["an der Wand","су́мка"],["auf der Kommode","кошелёк"]]},{"id":"markt","t":"Ры́нок","de":"Markt","ic":"🥕","st":[["am ersten Stand","помидо́р"],["daneben","огуре́ц"],["in der Kiste","морко́вь"],["im Netz","лук"],["beim Obsthändler","я́блоко"],["in der Schale","лимо́н"],["am Haken","бана́н"],["ganz hinten","капу́ста"]]},{"id":"laden","t":"Магази́н","de":"Supermarkt","ic":"🛒","st":[["am Eingang","корзи́на"],["an der Brottheke","хлеб"],["im Kühlregal","молоко́"],["an der Käsetheke","сыр"],["im Eierfach","яйцо́"],["daneben","ма́сло"],["an der Wursttheke","колбаса́"],["an der Kasse","ка́сса"]]},{"id":"cafe","t":"Кафе́","de":"Café","ic":"☕","st":[["am Eingang","официа́нт"],["auf dem Tisch","меню́"],["als Erstes","суп"],["als Beilage","сала́т"],["zum Nachtisch","десе́рт"],["im Glas","вино́"],["auf dem Tablett","счёт"],["unter dem Teller","чаевы́е"]]},{"id":"bahnhof","t":"Вокза́л","de":"Bahnhof","ic":"🚉","st":[["in der Bahnhofshalle","вокза́л"],["am Schalter","биле́т"],["an der Anzeigetafel","расписа́ние"],["in deiner Hand","чемода́н"],["am Bahnsteig","платфо́рма"],["am Gleis","по́езд"],["im Wagen","ваго́н"],["auf deinem Platz","ме́сто"]]},{"id":"flughafen","t":"Аэропо́рт","de":"Flughafen","ic":"✈️","st":[["am Eingang","аэропо́рт"],["am Check-in","па́спорт"],["daneben","ви́за"],["auf dem Band","бага́ж"],["auf dem Rücken","рюкза́к"],["am Fenster","самолёт"],["im Cockpit","пило́т"],["am Ausgang","о́тпуск"]]},{"id":"schule","t":"Шко́ла","de":"Klassenzimmer","ic":"🏫","st":[["an der Tür","уро́к"],["vorne an der Tafel","учи́тель"],["an der Wand","ка́рта"],["auf dem Pult","слова́рь"],["aufgeschlagen","тетра́дь"],["in der Hand","ру́чка"],["im Mäppchen","каранда́ш"],["auf dem letzten Blatt","экза́мен"]]},{"id":"buero","t":"Офи́с","de":"Büro","ic":"💼","st":[["an der Tür","нача́льник"],["am Schreibtisch","стол"],["davor","стул"],["auf dem Tisch","компью́тер"],["daneben","телефо́н"],["im Drucker","бума́га"],["am Nebentisch","колле́га"],["an der Pinnwand","план"]]},{"id":"arzt","t":"Больни́ца","de":"Arztpraxis","ic":"🏥","st":[["am Empfang","медсестра́"],["im Sprechzimmer","врач"],["im Mund","температу́ра"],["im Bauch","боль"],["auf dem Rezept","лека́рство"],["in der Hand","табле́тка"],["am Ausgang","апте́ка"],["an der Wand","здоро́вье"]]},{"id":"park","t":"Парк","de":"Park","ic":"🌳","st":[["am Eingangstor","парк"],["am Weg","де́рево"],["auf dem Rasen","трава́"],["im Beet","цвето́к"],["auf dem Ast","пти́ца"],["am Stamm","бе́лка"],["an der Leine","соба́ка"],["am Fahrradständer","велосипе́д"]]},{"id":"strand","t":"Пляж","de":"Strand","ic":"🏖️","st":[["an der Promenade","пляж"],["unter deinen Füßen","песо́к"],["am Himmel","со́лнце"],["vor dir","мо́ре"],["im Wasser","волна́"],["am Ufer","ло́дка"],["im Sand","ка́мень"],["am Horizont","о́стров"]]},{"id":"wald","t":"Лес","de":"Wald","ic":"🌲","st":[["am Waldrand","лес"],["an der Birke","берёза"],["auf dem Weg","ёж"],["unter dem Baum","гриб"],["hinter dem Busch","за́яц"],["in der Höhle","медве́дь"],["im Dickicht","волк"],["am Bau","лиса́"]]},{"id":"dorf","t":"Дере́вня","de":"Bauernhof","ic":"🐄","st":[["am Hoftor","дере́вня"],["auf dem Feld","по́ле"],["auf dem Traktor","тра́ктор"],["im Stall","коро́ва"],["auf der Weide","ло́шадь"],["im Hühnerstall","ку́рица"],["am Teich","гусь"],["hinter dem Haus","огоро́д"]]},{"id":"stadt","t":"У́лица","de":"Straße in der Stadt","ic":"🏙️","st":[["an der Ecke","у́лица"],["über den Fluss","мост"],["am Straßenrand","такси́"],["an der Haltestelle","трамва́й"],["auf dem Platz","па́мятник"],["an der Fassade","банк"],["gegenüber","по́чта"],["im Erdgeschoss","магази́н"]]},{"id":"zoo","t":"Зоопа́рк","de":"Zoo","ic":"🦁","st":[["am Eingang","слон"],["im ersten Gehege","лев"],["daneben","тигр"],["im Kletterbaum","обезья́на"],["im Wasserbecken","пингви́н"],["im Terrarium","змея́"],["am Teich","черепа́ха"],["im Aquarium","аку́ла"]]},{"id":"werkstatt","t":"Мастерска́я","de":"Werkstatt","ic":"🔨","st":[["an der Wand","инструме́нт"],["auf der Werkbank","молото́к"],["in der Dose","гвоздь"],["in der Schublade","но́жницы"],["an der Wand gelehnt","ле́стница"],["auf dem Boden","ведро́"],["auf dem Regal","батаре́йка"],["in der Ecke","колесо́"]]},{"id":"wetter","t":"Не́бо","de":"Himmel und Wetter","ic":"🌦️","st":[["ganz oben","не́бо"],["zieht vorbei","о́блако"],["fällt herunter","дождь"],["weht dir ins Gesicht","ве́тер"],["aus der Wolke","мо́лния"],["dazu","гроза́"],["in der Nacht","луна́"],["daneben","звезда́"]]},{"id":"koerper","t":"Те́ло","de":"Dein eigener Körper","ic":"🧍","st":[["ganz oben","голова́"],["auf dem Kopf","во́лосы"],["im Gesicht","глаз"],["in der Mitte","нос"],["darunter","рот"],["an der Seite","плечо́"],["am Arm","рука́"],["ganz unten","нога́"]]},{"id":"fest","t":"День рожде́ния","de":"Geburtstagsfeier","ic":"🎂","st":[["an der Tür","гость"],["auf dem Tisch","торт"],["auf dem Kuchen","свеча́"],["in deinen Händen","пода́рок"],["an der Decke","шар"],["im Glas","шампа́нское"],["aus den Boxen","му́зыка"],["auf der Tanzfläche","та́нец"]]}];
+let palS=null,_palIdx=null;
+/* Wechselnde Bild-Anstösse: die Technik wirkt nur mit lebhaften Bildern. */
+const PAL_BILD=[
+ 'Mach es riesig – so gross, dass es den ganzen Platz ausfüllt.',
+ 'Lass es etwas Unmögliches tun: sprechen, tanzen, brennen.',
+ 'Gib ihm eine knallige Farbe, die es in echt nie hätte.',
+ 'Wie fühlt es sich an, wie riecht es, wie klingt es?',
+ 'Je absurder, desto besser – Langweiliges vergisst das Gehirn zuerst.',
+ 'Es ruft dir laut sein russisches Wort zu.',
+ 'Setz es in Bewegung: es fällt, rollt, wackelt, explodiert.',
+ 'Verbinde es mit dir: du stolperst darüber, hältst es fest, isst es.'];
+function palKarte(r){
+  if(!_palIdx){_palIdx={};allWords().forEach(w=>{const k=normRu(w.r);if(_palIdx[k]===undefined)_palIdx[k]=w})}
+  return _palIdx[normRu(r)]||null;
+}
+function palWoerter(sz){return sz.st.map(x=>palKarte(x[1]))}
+function palStand(sz){
+  const ws=palWoerter(sz).filter(Boolean);
+  return{gelernt:ws.filter(w=>S.prog[w.i]).length,ges:ws.length,durch:(S.szenen||{})[sz.id]};
+}
+function renderPalast(){
+  sess=null;quiz=null;wsess=null;palS=null;
+  const kacheln=SZENEN.map(sz=>{
+    const st=palStand(sz),d=st.durch;
+    return '<button class="palkachel'+(d?' paldurch':'')+'" onclick="startPalast(\''+sz.id+'\')">'+
+      '<span class="pk-ic">'+sz.ic+'</span>'+
+      '<span class="pk-t">'+acc(esc(sz.t))+'</span>'+
+      '<span class="pk-d">'+esc(sz.de)+'</span>'+
+      '<span class="pk-s">'+(d?'✓ '+d.rueck+'/8 rückwärts':st.gelernt+'/8 gelernt')+'</span></button>';
+  }).join('');
+  $('#view-lernen').innerHTML='<div class="hero"><div class="done-mark">🏛️</div>'+
+    '<div class="due-line">Gedächtnispalast</div>'+
+    '<div class="sub" style="text-align:left;margin-top:12px;line-height:1.6">'+
+    'Jede Szene ist ein Ort mit <b>acht Stationen</b> in fester Reihenfolge. An jeder Station liegt ein Wort. '+
+    'Das Gehirn merkt sich Orte viel besser als Listen – wer den Rundgang im Kopf abgehen kann, findet die Wörter dort wieder.<br><br>'+
+    '<b>1. Einprägen</b> – du gehst den Rundgang ab und legst jedes Wort an seine Station.<br>'+
+    '<b>2. Rundgang</b> – welches Wort lag wo?<br>'+
+    '<b>3. Rückweg</b> – rückwärts, und diesmal tippst du.<br><br>'+
+    '💡 Am besten wirkt ein Ort, den du <b>wirklich kennst</b>: Stell dir bei der Küche deine eigene Küche vor.</div></div>'+
+    '<div class="palgrid">'+kacheln+'</div>'+
+    '<div style="text-align:center"><button class="btn-ghost" onclick="renderHome()">Zurück zum Lernen</button></div>';
+}
+function startPalast(id){
+  const sz=SZENEN.find(x=>x.id===id);
+  if(!sz)return;
+  const ws=palWoerter(sz);
+  if(ws.some(w=>!w)){renderPalast();return}
+  sess=null;quiz=null;wsess=null;
+  palS={sz,ws,phase:'ein',i:0,q:[],hinOk:0,hinFalsch:{},rueckOk:0,tipp:{},rueckFalsch:{},karten:0,
+         bild:Math.floor(Math.random()*PAL_BILD.length)};
+  palRender();
+}
+/* Die acht Stationen als Punkte: wo bin ich auf dem Rundgang? */
+function palPunkte(aktiv){
+  return '<div class="palroute">'+palS.sz.st.map((x,k)=>
+    '<span class="pr-d'+(k===aktiv?' pr-jetzt':'')+'">'+(k+1)+'</span>').join('<span class="pr-l"></span>')+'</div>';
+}
+function palKopf(n,ges,titel){
+  return '<div class="sess-top"><span class="cnt">'+n+' / '+ges+'</span>'+
+    '<div class="bar"><i style="width:'+Math.round(100*(n-1)/ges)+'%"></i></div>'+
+    '<button class="quit" onclick="renderPalast()">Beenden</button></div>'+
+    '<div class="card" style="text-align:center">'+
+    '<div class="badges"><span class="chip mode">'+titel+'</span><span class="chip">'+palS.sz.ic+' '+acc(esc(palS.sz.t))+'</span></div>';
+}
+function palRender(){
+  if(palS.phase==='ein')palEinpraegen();
+  else if(palS.phase==='hin')palRundgang();
+  else if(palS.phase==='rueck')palRueckweg();
+}
+/* --- Schritt 1: einprägen --- */
+function palEinpraegen(){
+  const k=palS.i,w=palS.ws[k],ort=palS.sz.st[k][0];
+  const bild=piktoOf(w)||palS.sz.ic;
+  const tipp=PAL_BILD[(palS.bild+k)%PAL_BILD.length];
+  $('#view-lernen').innerHTML=palKopf(k+1,8,'1 · Einprägen')+
+    palPunkte(k)+
+    '<div class="palort">📍 Station '+(k+1)+' · '+esc(ort)+'</div>'+
+    '<div class="palbild">'+bild+'</div>'+
+    '<div class="word" style="font-size:1.9rem">'+acc(esc(w.r))+
+    ' <button class="palspk" onclick="speak(\''+String(w.r).replace(/\'/g,'')+'\')">🔊</button></div>'+
+    (w.t?'<div class="sub" style="opacity:.7">'+esc(w.t)+'</div>':'')+
+    '<div class="mean">'+esc(w.d)+'</div>'+
+    '<div class="paltipp">🎨 '+esc(tipp)+'</div>'+
+    '<div class="grade on grade1"><button class="g-k" onclick="palWeiter()">'+(k<7?'Nächste Station →':'Zum Rundgang →')+'</button></div>'+
+    '</div>';
+  if(sndOn())speak(w.r);
+}
+function palWeiter(){
+  if(palS.phase==='ein'){
+    palS.i++;
+    if(palS.i<8){palRender();return}
+    palS.phase='hin';palS.q=[0,1,2,3,4,5,6,7];palS.i=0;
+    palRender();return;
+  }
+  palS.i++;
+  if(palS.phase==='hin'&&palS.i>=palS.q.length){
+    palS.phase='rueck';palS.q=[7,6,5,4,3,2,1,0];palS.i=0;
+  }else if(palS.phase==='rueck'&&palS.i>=palS.q.length){palFertig();return}
+  palRender();
+}
+/* --- Schritt 2: Rundgang – welches Wort lag hier? --- */
+function palRundgang(){
+  const k=palS.q[palS.i],ort=palS.sz.st[k][0];
+  const reihe=shuffle(palS.ws.map((w,j)=>j));
+  palS.opts=reihe;palS.antwort=false;
+  $('#view-lernen').innerHTML=palKopf(Math.min(palS.i+1,palS.q.length),palS.q.length,'2 · Rundgang')+
+    palPunkte(k)+
+    '<div class="palort">📍 Station '+(k+1)+' · '+esc(ort)+'</div>'+
+    '<div class="qlabel">Was liegt hier?</div>'+
+    '<div class="opts palopts">'+reihe.map(j=>'<button class="opt opt-ru" data-j="'+j+'">'+acc(esc(palS.ws[j].r))+'</button>').join('')+'</div>'+
+    '<div id="palfb"></div></div>';
+  document.querySelectorAll('#view-lernen .opt').forEach(b=>b.onclick=()=>palWahl(+b.dataset.j));
+}
+function palWahl(j){
+  if(palS.antwort)return;
+  palS.antwort=true;
+  const k=palS.q[palS.i],w=palS.ws[k],ok=j===k;
+  const td=todayStr();S.days[td]=(S.days[td]||0)+1;palS.karten++;
+  /* Beim ersten Versuch zählt es; ein Fehler schickt die Station ans Ende. */
+  if(ok&&!palS.hinFalsch[k])palS.hinOk++;
+  if(!ok){palS.hinFalsch[k]=1;palS.q.push(k)}
+  document.querySelectorAll('#view-lernen .opt').forEach(b=>{
+    b.disabled=true;
+    if(+b.dataset.j===k)b.classList.add('right');
+    else if(+b.dataset.j===j)b.classList.add('wrong');
+  });
+  $('#palfb').innerHTML='<div class="fb '+(ok?'fb-ok':'fb-no')+'">'+(ok?'✓ Genau – ':'✗ Hier lag ')+
+    (piktoOf(w)||'')+' <b>'+acc(esc(w.r))+'</b> – '+esc(w.d)+'</div>'+
+    (ok?'':'<div class="sub">Die Station kommt am Ende des Rundgangs nochmal.</div>')+
+    '<div class="grade on grade1"><button class="'+(ok?'g-k':'g-w')+'" onclick="palWeiter()">Weiter</button></div>';
+  if(sndOn())speak(w.r);
+}
+/* --- Schritt 3: Rückweg – rückwärts und getippt --- */
+function palRueckweg(){
+  const k=palS.q[palS.i],ort=palS.sz.st[k][0];
+  palS.antwort=false;
+  $('#view-lernen').innerHTML=palKopf(palS.i+1,8,'3 · Rückweg')+
+    palPunkte(k)+
+    '<div class="palort">📍 Station '+(k+1)+' · '+esc(ort)+'</div>'+
+    '<div class="qlabel">Rückwärts zurück – tippe das Wort, das hier liegt:</div>'+
+    '<div id="paltipp"></div>'+
+    '<div class="type-row"><input id="palInp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="по-русски …">'+
+    '<button class="check-btn" onclick="palPruefen()">Prüfen</button></div>'+
+    '<div style="margin-top:10px"><button class="btn-ghost" onclick="palHinweis()">💡 Tipp</button> '+
+    '<button class="btn-ghost" onclick="palPruefen(true)">Zeigen</button></div>'+
+    '<div id="palfb"></div></div>';
+  const inp=$('#palInp');
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')palPruefen()});
+  setTimeout(()=>{try{inp.focus()}catch(e){}},50);
+}
+function palHinweis(){
+  if(palS.antwort)return;
+  const k=palS.q[palS.i],w=palS.ws[k];
+  palS.tipp[k]=1;
+  const erster=[...normRu(w.r)][0]||'';
+  $('#paltipp').innerHTML='<div class="sub">'+(piktoOf(w)||'')+' '+esc(w.d)+' · fängt mit <b>'+esc(erster)+'</b> an</div>';
+}
+function palPruefen(aufgeben){
+  if(palS.antwort)return;
+  const k=palS.q[palS.i],w=palS.ws[k];
+  const inp=$('#palInp');
+  const v=aufgeben?'':normRu(inp?inp.value:'');
+  if(!aufgeben&&!v)return;
+  palS.antwort=true;
+  const u=aufgeben?{stufe:'falsch'}:tippUrteil(v,normRu(w.r),w.r);
+  const ok=u.stufe!=='falsch';
+  const td=todayStr();S.days[td]=(S.days[td]||0)+1;palS.karten++;
+  if(ok)palS.rueckOk++;else palS.rueckFalsch[k]=1;
+  if(inp){inp.disabled=true;inp.classList.add(ok?'inp-ok':'inp-no')}
+  $('#palfb').innerHTML='<div class="fb '+(ok?'fb-ok':'fb-no')+'">'+
+    (u.stufe==='ok'?'✓ Richtig – ':u.stufe==='fast'?'≈ Fast – ':'✗ Hier lag ')+
+    (piktoOf(w)||'')+' <b>'+acc(esc(w.r))+'</b> – '+esc(w.d)+'</div>'+
+    (u.note?'<div class="sub">'+u.note+'</div>':'')+
+    '<div class="grade on grade1"><button class="'+(ok?'g-k':'g-w')+'" onclick="palWeiter()">'+(palS.i<7?'Nächste Station →':'Abschliessen')+'</button></div>';
+  if(sndOn())speak(w.r);
+}
+/* --- Abschluss: neue Wörter in den Zyklus --- */
+function palFertig(){
+  const ps=palS,t=todayStr();
+  if(S.nt.day!==t)S.nt={day:t,n:0};
+  const neu=[];
+  ps.ws.forEach((w,k)=>{
+    if(S.prog[w.i])return;        /* schon im Zyklus: der Palast war Zusatzübung */
+    /* Sicher ist ein Wort, das im Rundgang auf Anhieb und rückwärts ohne Tipp sass. */
+    const sicher=!ps.hinFalsch[k]&&!ps.rueckFalsch[k]&&!ps.tipp[k];
+    S.prog[w.i]={b:sicher?2:1,iv:sicher?3:1,ez:2.5,d:addDays(sicher?3:1),c:sicher?2:1,w:ps.rueckFalsch[k]?1:0};
+    delete S.part[w.i];
+    S.nt.n++;neu.push(w);
+  });
+  if(!S.szenen)S.szenen={};
+  const alt=S.szenen[ps.sz.id];
+  S.szenen[ps.sz.id]={d:t,hin:ps.hinOk,rueck:ps.rueckOk,n:(alt&&alt.n||0)+1};
+  actMark('palast');
+  save(true);
+  const naechste=SZENEN.find(x=>!(S.szenen||{})[x.id]);
+  palS=null;
+  $('#view-lernen').innerHTML='<div class="hero"><div class="done-mark">'+ps.sz.ic+'</div>'+
+    '<div class="due-line">'+acc(esc(ps.sz.t))+' steht!</div>'+
+    '<div class="sumgrid">'+
+    '<div class="sumbox"><b>'+ps.hinOk+' / 8</b><span>Rundgang auf Anhieb</span></div>'+
+    '<div class="sumbox"><b>'+ps.rueckOk+' / 8</b><span>rückwärts getippt</span></div>'+
+    '</div>'+
+    '<div class="palroute pal-ende">'+ps.sz.st.map((x,k)=>'<span class="pe-st"><b>'+(k+1)+'</b> '+esc(x[0])+': '+acc(esc(ps.ws[k].r))+'</span>').join('')+'</div>'+
+    (neu.length?'<div class="sub" style="text-align:left;margin-top:10px">📥 <b>'+neu.length+'</b> '+(neu.length===1?'Wort ist':'Wörter sind')+' neu im Zyklus und kommen ab morgen in der Wiederholung. Sie zählen zu deinen neuen Wörtern von heute.</div>':'')+
+    '<div class="sub" style="text-align:left;margin-top:10px">🧠 Der eigentliche Trick kommt morgen: Geh den Rundgang einmal <b>ohne App</b> im Kopf ab – vorwärts und rückwärts. Was dann noch an seiner Station liegt, sitzt.</div>'+
+    (naechste?'<button class="btn btn-primary" onclick="startPalast(\''+naechste.id+'\')">Nächster Ort: '+naechste.ic+' '+esc(naechste.de)+'</button><br>':'')+
+    '<button class="btn-ghost" onclick="startPalast(\''+ps.sz.id+'\')">Diesen Ort wiederholen</button><br>'+
+    '<button class="btn-ghost" onclick="renderPalast()">Alle Orte</button></div>';
 }
 
 /* ================= Minimalpaare =================
