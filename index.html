@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232B4C9B'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='white' font-family='Georgia'%3EС%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --gzhel:#2B4C9B;        /* Gzhel-Porzellan-Blau: Primärfarbe & Betonungsmarker */
@@ -17,7 +17,7 @@
   --ink:#14181F;
   --ink-soft:#4A5261;
   --ink-faint:#8A93A5;
-  --paper:#F4F6F9;
+  --paper:#F2F5FA;
   --card:#FFFFFF;
   --frost:#DDE4EE;
   --kalina:#C0392B;       /* falsch */
@@ -28,7 +28,9 @@
   --birch-soft:#E3F1EA;
   --radius:16px;
   --serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --sans:"Inter",-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* Golos Text ist für Russisch gezeichnet und setzt das Betonungszeichen
+     über den Vokal – Inter hat es daneben gestellt (хорошо´). */
+  --sans:"Golos Text",-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Code",Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -40,14 +42,15 @@ input,select,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
 .wrap{max-width:600px;margin:0 auto;padding:0 16px 96px}
 
 /* ---------- Kopf ---------- */
-header{padding:22px 0 6px;display:flex;align-items:flex-end;justify-content:space-between}
-.brand h1{font-family:var(--serif);font-weight:800;font-size:2rem;letter-spacing:.5px;line-height:1}
+header{padding:16px 0 4px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand h1{font-family:var(--serif);font-weight:800;font-size:1.85rem;line-height:1}
 .brand h1 .acc{color:var(--gzhel)}
-.brand p{font-size:.78rem;color:var(--ink-faint);font-weight:500;margin-top:4px;letter-spacing:.02em}
+.brand p{font-size:.78rem;color:var(--ink-faint);font-weight:500;margin-top:5px}
 .streak{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--frost);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.9rem}
 .streak .fl{font-size:1rem}
-.appnav{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.appnav a{font-size:.72rem;font-weight:700;padding:4px 11px;border-radius:99px;text-decoration:none;color:var(--ink-faint);background:var(--card);border:1px solid var(--frost)}
+.appnav{display:flex;gap:6px;margin:10px -16px 0;padding:0 16px 2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.appnav::-webkit-scrollbar{display:none}
+.appnav a{flex:none;font-size:.76rem;font-weight:600;padding:5px 12px;border-radius:99px;text-decoration:none;color:var(--ink-faint);background:var(--card);border:1px solid var(--frost)}
 .appnav a.cur{background:var(--gzhel);color:#fff;border-color:transparent}
 .appnav a .acc{color:inherit}
 
@@ -57,12 +60,17 @@ header{padding:22px 0 6px;display:flex;align-items:flex-end;justify-content:spac
 .bridgebox p{font-size:.78rem;color:var(--ink-soft);margin-top:4px;line-height:1.55}
 
 /* ---------- Tabs ---------- */
-nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:12px 0 14px}
+nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:10px 0 12px}
 .tabs{display:flex;background:var(--card);border:1px solid var(--frost);border-radius:14px;padding:4px;gap:4px}
-.tabs button{flex:1;padding:9px 4px;border-radius:10px;font-weight:600;font-size:.86rem;color:var(--ink-soft);transition:background .15s,color .15s}
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;padding:9px 10px;border-radius:10px;font-weight:600;font-size:.86rem;color:var(--ink-soft);white-space:nowrap;transition:background .15s,color .15s}
+.tabs button:focus-visible,.appnav a:focus-visible,.btn:focus-visible,.btn-ghost:focus-visible{outline:2px solid var(--gzhel);outline-offset:2px}
 .tabs button.on{background:var(--gzhel);color:#fff}
 @media (max-width:430px){
-  .tabs button{font-size:.72rem;padding:8px 1px}
+  .tabs{gap:2px}
+  .tabs button{font-size:.78rem;padding:8px 5px}
+  .appnav{margin:10px -10px 0;padding:0 10px 2px}
   .wrap{padding:0 10px 96px}
   .card{padding:20px 14px}
 }
@@ -84,6 +92,31 @@ nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:12px 0 14px
 .btn-ghost{background:none;color:var(--gzhel);font-size:.88rem;margin-top:12px;padding:8px 14px}
 .btn-ghost:hover{background:var(--gzhel-soft)}
 .done-mark{font-size:2.4rem;margin-bottom:8px}
+.hero.home{text-align:left;padding:24px 20px 22px}
+.home-titel{font-family:var(--serif);font-size:1.8rem;font-weight:700;line-height:1.18}
+.home-titel b{color:var(--gzhel);font-variant-numeric:lining-nums}
+.home-sub{color:var(--ink-soft);font-size:.92rem;margin-top:10px;line-height:1.55;max-width:34em}
+.home-hinweis{font-size:.86rem;font-weight:600;margin-top:10px;line-height:1.45;color:var(--ink-soft)}
+.tagziel{margin-top:18px}
+.tz-k{display:flex;justify-content:space-between;gap:10px;font-size:.82rem;color:var(--ink-soft);margin-bottom:7px;font-variant-numeric:tabular-nums}
+.tz-ok{color:var(--birch);font-weight:700}
+.btn-voll{display:block;width:100%;text-align:center}
+.ue-liste{background:var(--card);border:1px solid var(--frost);border-radius:var(--radius);margin-top:14px;overflow:hidden}
+.ue-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 16px;border-top:1px solid var(--frost)}
+.ue-row:first-child{border-top:none}
+.ue-row:hover{background:var(--gzhel-soft)}
+.ue-row:focus-visible{outline:2px solid var(--gzhel);outline-offset:-2px}
+.ue-ic{font-size:1.3rem;width:28px;text-align:center;flex:none}
+.ue-tx{flex:1;min-width:0}
+.ue-tx b{display:block;font-weight:600;font-size:.98rem}
+.ue-tx span{display:block;font-size:.8rem;color:var(--ink-faint);margin-top:2px;line-height:1.4}
+.ue-pf{color:var(--ink-faint);font-size:1.4rem;line-height:1}
+.ue-row.ue-dran .ue-tx span{color:var(--kalina);font-weight:600}
+.ue-row.ue-hervor{background:var(--gzhel-soft)}
+.palschwbox{background:var(--card);border:1.5px solid var(--gzhel);border-radius:14px;padding:14px;margin:4px 0 14px;text-align:center}
+.palschwbox .sub{margin:6px 0 10px}
+.palinfo{margin-top:12px;text-align:left}
+.palinfo summary{cursor:pointer;font-weight:600;color:var(--gzhel);font-size:.92rem;text-align:center}
 
 /* ---------- Lernen: Karte ---------- */
 .sess-top{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
@@ -92,9 +125,10 @@ nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:12px 0 14px
 .bar i{display:block;height:100%;background:var(--gzhel);border-radius:99px;transition:width .25s ease}
 .quit{color:var(--ink-faint);font-size:.8rem;font-weight:600;padding:4px 8px}
 
-.card{background:var(--card);border:1px solid var(--frost);border-radius:var(--radius);padding:26px 22px;box-shadow:0 1px 2px rgba(20,24,31,.04)}
+.card{background:var(--card);border:1.5px solid var(--gzhel);border-radius:20px;padding:28px 22px;
+  box-shadow:inset 0 0 0 5px var(--card),inset 0 0 0 6px rgba(43,76,155,.3)}
 .badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;min-height:22px}
-.chip{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
+.chip{font-size:.76rem;font-weight:600;padding:3px 11px;border-radius:99px}
 .palspk{background:none;border:none;font-size:1.3rem;cursor:pointer;vertical-align:middle}
 .palgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
 .palkachel{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--card);border:1.5px solid var(--frost);border-radius:14px;padding:14px 8px;cursor:pointer;text-align:center}
@@ -3354,51 +3388,53 @@ function stauBilanz(){
 function quitSession(){save(true);sess=null;renderHome()}
 
 /* ================= Ansichten ================= */
-/* Sind Orte zur Prüfung dran, wird der Knopf auffällig. */
-function palHomeKnopf(){
-  const f=palFaellig();
-  return f.length
-    ?'<br><button class="btn-ghost palhome" onclick="startPalPruef(\''+f[0].id+'\')">🏛️🔔 Gedächtnispalast · '+f.length+' '+(f.length===1?'Ort':'Orte')+' prüfen</button>'
-    :'<br><button class="btn-ghost" onclick="renderPalast()">🏛️ Gedächtnispalast · 8 Wörter pro Ort</button>';
+/* Palast-Zeile der Übungsliste: sagt, ob heute etwas dran ist. */
+function palHomeZeile(){
+  const f=palFaellig(),sw=palSchwachListe().length;
+  const text=f.length?f.length+' '+(f.length===1?'Ort ist':'Orte sind')+' heute zur Prüfung dran'
+    :sw?sw+' unsichere '+(sw===1?'Wort wartet':'Wörter warten')+' an ihren Stationen'
+    :'Acht Wörter pro Ort, '+SZENEN.length+' Orte zum Einprägen';
+  return ueZeile('🏛️','Gedächtnispalast',text,f.length?'startPalPruef(\''+f[0].id+'\')':'renderPalast()',f.length?'ue-dran':'');
+}
+function ueZeile(ic,titel,text,fn,extra){
+  return '<button class="ue-row'+(extra?' '+extra:'')+'" onclick="'+fn+'"><span class="ue-ic">'+ic+'</span>'+
+    '<span class="ue-tx"><b>'+titel+'</b><span>'+text+'</span></span><span class="ue-pf" aria-hidden="true">›</span></button>';
 }
 function renderHome(){
+  if(palS){palS=null;palSichern()}
   const{due,fresh}=buildQueue();
   const probN=allWords().filter(w=>isProblem(S.prog[w.i])).length;
   const festN=festPool().length,wackelN=allWords().filter(w=>prodSchwach(S.prog[w.i])).length;
   const total=due.length+fresh.length;
   const goal=S.set.goal||30,dT=S.days[todayStr()]||0;
-  const goalLine='<div class="sub" style="margin-top:6px">🎯 Heute: '+dT+' / '+goal+' Karten'+(dT>=goal?' – Ziel erreicht!':'')+'</div>';
-  let inner;
+  const ziel='<div class="tagziel"><div class="tz-k"><span>Heute '+dT+' von '+goal+' Karten</span>'+
+    (dT>=goal?'<span class="tz-ok">Ziel erreicht</span>':'')+'</div>'+
+    '<div class="bar"><i style="width:'+Math.min(100,Math.round(100*dT/goal))+'%"></i></div></div>';
+  let kopf;
   if(total===0){
-    inner='<div class="done-mark">☀️</div><div class="due-line">Für heute alles erledigt!</div>'+
-      '<div class="sub">Молоде́ц! Komm morgen wieder – dann warten neue Wiederholungen.</div>'+goalLine;
-    if(probN)inner+='<br><button class="btn-ghost" onclick="startProblems()">Problemwörter üben ('+probN+')</button>';
-    if(festN)inner+='<br><button class="btn btn-primary" onclick="startFest()">🔨 Festigen · schreiben statt anklicken</button>'+
-      '<div class="sub" style="font-size:.78rem">Nur Wörter, die du schon kannst – Schreiben, Silben, Lückentext. Kein Multiple Choice, keine neuen Wörter.'+
-      (wackelN?' <b>'+wackelN+'</b> Wörter wackeln zurzeit beim Schreiben.':'')+'</div>';
-    if(due.length>=20)inner+='<br><button class="btn-ghost" onclick="startRueckstand()">🧹 Nur Rückstand abbauen ('+Math.min(due.length,RUECK_RUNDE)+' von '+due.length+')</button>';
-    inner+='<br><button class="btn-ghost" onclick="renderPaare()">🔍 Minimalpaare · мать ≠ мат</button>';
-    inner+='<br><button class="btn-ghost" onclick="renderWurzel()">🌱 Wurzel-Training · woher kommt das Wort?</button>';
-    inner+=palHomeKnopf();
-    inner+='<br><button class="btn-ghost" onclick="renderNach()">🗣️ Nachsprechen · laut, mit Prüfung</button>';
-    inner+='<br><button class="btn-ghost" onclick="renderRadio()">📻 Audio-Modus (freihändig)</button>';
+    kopf='<div class="done-mark">☀️</div><div class="home-titel">Für heute alles erledigt.</div>'+
+      '<div class="home-sub">Молоде́ц! Morgen warten neue Wiederholungen. Wer noch Lust hat: Die Übungen unten bringen keine neuen Wörter.</div>'+ziel;
   }else{
-    inner='<div class="due-line"><b>'+due.length+'</b> Wiederholung'+(due.length===1?'':'en')+' · <b>'+fresh.length+'</b> neue Wörter</div>'+
-      (offenN()?'<div class="sub" style="color:var(--gzhel);font-weight:600">↩ '+offenN()+' angefangene Wörter warten – die machst du gleich fertig</div>':'')+
-      (serialNeuHeute()?'<div class="sub" style="font-size:.78rem">📺 '+serialNeuHeute()+' neue Wörter hast du heute schon in СЕРИА́Л angefangen – die zählen mit, deshalb kommen hier weniger neue.</div>':'')+
-      (due.length>=60?'<div class="sub" style="color:var(--kalina);font-weight:600">Bei so vielen fälligen Wörtern lohnt es sich, erst den Stapel abzubauen – neue oben drauf machen ihn morgen nur größer.</div>':'')+
-      '<div class="sub">≈ '+(due.length+fresh.length*3)+' Karten – jedes neue Wort kommt 3× in verschiedenen Formen · etwa '+Math.max(1,Math.round((due.length+fresh.length*3)*0.25))+' Minuten</div>'+goalLine+
-      '<button class="btn btn-primary" onclick="startDaily()">Los geht’s</button>';
-    if(due.length>=20)inner+='<br><button class="btn-ghost" onclick="startRueckstand()">🧹 Nur Rückstand abbauen ('+Math.min(due.length,RUECK_RUNDE)+' von '+due.length+')</button>';
-    if(probN)inner+='<br><button class="btn-ghost" onclick="startProblems()">Nur Problemwörter üben ('+probN+')</button>';
-    if(festN)inner+='<br><button class="btn-ghost" onclick="startFest()">🔨 Festigen · schreiben statt anklicken</button>';
-    inner+='<br><button class="btn-ghost" onclick="renderPaare()">🔍 Minimalpaare · мать ≠ мат</button>';
-    inner+='<br><button class="btn-ghost" onclick="renderWurzel()">🌱 Wurzel-Training · woher kommt das Wort?</button>';
-    inner+=palHomeKnopf();
-    inner+='<br><button class="btn-ghost" onclick="renderNach()">🗣️ Nachsprechen · laut, mit Prüfung</button>';
-    inner+='<br><button class="btn-ghost" onclick="renderRadio()">📻 Audio-Modus (freihändig)</button>';
+    const karten=due.length+fresh.length*3;
+    kopf='<div class="home-titel"><b>'+due.length+'</b> '+(due.length===1?'Wiederholung':'Wiederholungen')+'<br><b>'+fresh.length+'</b> neue Wörter</div>'+
+      (offenN()?'<div class="home-hinweis" style="color:var(--gzhel)">↩ '+offenN()+' angefangene Wörter warten – die machst du gleich fertig.</div>':'')+
+      (serialNeuHeute()?'<div class="home-hinweis">📺 '+serialNeuHeute()+' neue Wörter hast du heute schon in СЕРИА́Л angefangen – die zählen mit, deshalb kommen hier weniger neue.</div>':'')+
+      (due.length>=60?'<div class="home-hinweis" style="color:var(--kalina)">Bei so vielen fälligen Wörtern lohnt es sich, erst den Stapel abzubauen – neue oben drauf machen ihn morgen nur größer.</div>':'')+
+      '<div class="home-sub">Rund '+karten+' Karten, etwa '+Math.max(1,Math.round(karten*0.25))+' Minuten. Jedes neue Wort kommt dreimal, jedes Mal anders gefragt.</div>'+ziel+
+      '<button class="btn btn-primary btn-voll" onclick="startDaily()">Los geht’s</button>';
   }
-  $('#view-lernen').innerHTML='<div class="hero">'+inner+'</div>';
+  const z=[];
+  if(festN&&total===0)z.push(ueZeile('🔨','Festigen','Schreiben statt anklicken – nur Wörter, die du schon kannst'+(wackelN?'. '+wackelN+' wackeln gerade beim Schreiben':''),'startFest()','ue-hervor'));
+  if(due.length>=20)z.push(ueZeile('🧹','Rückstand abbauen','Nur fällige Wörter, die ältesten zuerst: '+Math.min(due.length,RUECK_RUNDE)+' von '+due.length,'startRueckstand()'));
+  if(probN)z.push(ueZeile('⚠️','Problemwörter',probN+' Wörter, die immer wieder danebengehen','startProblems()'));
+  if(festN&&total>0)z.push(ueZeile('🔨','Festigen','Schreiben statt anklicken – nur Wörter, die du schon kannst','startFest()'));
+  z.push(palHomeZeile());
+  z.push(ueZeile('🔍','Minimalpaare','мать ≠ мат – fast gleiche Wörter auseinanderhalten','renderPaare()'));
+  z.push(ueZeile('🌱','Wurzel-Training','Woher kommt das Wort? Teile erkennen statt auswendig lernen','renderWurzel()'));
+  z.push(ueZeile('🗣️','Nachsprechen','Laut sprechen, das Mikrofon hört mit','renderNach()'));
+  z.push(ueZeile('📻','Audio-Modus','Freihändig hören und mitsprechen','renderRadio()'));
+  $('#view-lernen').innerHTML='<div class="hero home" id="homeHero">'+kopf+'</div>'+
+    '<div class="ue-liste">'+z.join('')+'</div>';
 }
 
 /* ---- Aktive Abfrage: Hilfsfunktionen ---- */
@@ -5182,8 +5218,8 @@ function palStand(sz){
   return{gelernt:ws.filter(w=>S.prog[w.i]).length,ges:ws.length,durch:(S.szenen||{})[sz.id]};
 }
 function renderPalast(){
-  sess=null;quiz=null;wsess=null;palS=null;
-  const t=todayStr(),faellig=palFaellig();
+  sess=null;quiz=null;wsess=null;palS=null;palSichern();
+  const t=todayStr(),faellig=palFaellig(),schwach=palSchwachListe();
   const kachel=sz=>{
     const st=palStand(sz),d=palEintrag(sz.id),dran=d&&d.f<=t;
     /* Fällig: Klick prüft. Gelernt, aber nicht dran: Klick prägt neu ein. */
@@ -5206,9 +5242,16 @@ function renderPalast(){
     '<div class="palpruefbox"><b>🔔 '+faellig.length+' '+(faellig.length===1?'Ort ist':'Orte sind')+' heute zur Prüfung dran</b>'+
     '<div class="sub">'+faellig.map(sz=>sz.ic+' '+esc(sz.de)).join(' · ')+'</div>'+
     '<button class="btn btn-primary" onclick="startPalPruef(\''+faellig[0].id+'\')">Prüfung starten</button></div>':'';
+  const orte=new Set(schwach.map(x=>x.sz.id)).size;
+  const schwBox=schwach.length?
+    '<div class="palschwbox"><b>🎯 '+schwach.length+' unsichere '+(schwach.length===1?'Wort':'Wörter')+' aus '+orte+' '+(orte===1?'Ort':'Orten')+'</b>'+
+    '<div class="sub">Was im Rundgang, auf dem Rückweg oder in einer Prüfung gewackelt hat – jedes Wort an seiner Station.'+
+    (schwach.length>PAL_SCHW_MAX?' Eine Runde nimmt die '+PAL_SCHW_MAX+' wackligsten.':'')+'</div>'+
+    '<button class="btn btn-primary" onclick="startPalSchwach()">Gezielt üben</button></div>':'';
   $('#view-lernen').innerHTML='<div class="hero"><div class="done-mark">🏛️</div>'+
     '<div class="due-line">Gedächtnispalast</div>'+
-    '<div class="sub" style="text-align:left;margin-top:12px;line-height:1.6">'+
+    '<details class="palinfo"'+(Object.keys(S.szenen||{}).length?'':' open')+'><summary>So funktioniert der Palast</summary>'+
+    '<div class="sub" style="text-align:left;margin-top:10px;line-height:1.6">'+
     'Jede Szene ist ein Ort mit <b>acht Stationen</b> in fester Reihenfolge. An jeder Station liegt ein Wort – ein Ding, eine Handlung oder eine Eigenschaft. '+
     'Das Gehirn merkt sich Orte viel besser als Listen – wer den Rundgang im Kopf abgehen kann, findet die Wörter dort wieder.<br><br>'+
     '<b>1. Einprägen</b> – du gehst den Rundgang ab und legst jedes Wort an seine Station.<br>'+
@@ -5216,8 +5259,8 @@ function renderPalast(){
     '<b>3. Rückweg</b> – rückwärts, und diesmal tippst du.<br><br>'+
     '💡 Am besten wirkt ein Ort, den du <b>wirklich kennst</b>: Stell dir bei der Küche deine eigene Küche vor.<br><br>'+
     '🔔 <b>Prüfung:</b> Ein gelernter Ort kommt nach <b>1 · 2 · 4 · 8 · 16 · 32 · 64</b> Tagen wieder. Dann gehst du ihn ohne Auswahl ab und tippst jedes Wort. '+
-    'Sauber abgegangen heisst nächste Stufe, gestolpert heisst gleicher Abstand nochmal, verloren heisst zurück auf einen Tag.</div></div>'+
-    pruefBox+
+    'Sauber abgegangen heisst nächste Stufe, gestolpert heisst gleicher Abstand nochmal, verloren heisst zurück auf einen Tag.</div></details></div>'+
+    pruefBox+schwBox+
     kacheln+
     '<div style="text-align:center"><button class="btn-ghost" onclick="renderHome()">Zurück zum Lernen</button></div>';
 }
@@ -5254,6 +5297,8 @@ function palKopf(n,ges,titel){
     '<div class="badges"><span class="chip mode">'+titel+'</span><span class="chip">'+palS.sz.ic+' '+acc(esc(palS.sz.t))+'</span></div>';
 }
 function palRender(){
+  palSichern();
+  if(palS.phase==='schwach'){palSchwachFrage();return}
   if(palS.phase==='ein')palEinpraegen();
   else if(palS.phase==='hin')palRundgang();
   else if(palS.phase==='rueck')palRueckweg();
@@ -5310,6 +5355,7 @@ function palWahl(j){
   const td=todayStr();S.days[td]=(S.days[td]||0)+1;palS.karten++;
   /* Beim ersten Versuch zählt es; ein Fehler schickt die Station ans Ende. */
   if(ok&&!palS.hinFalsch[k])palS.hinOk++;
+  if(!ok&&!palS.hinFalsch[k])palWackMerk(palS.sz.id,k,w);
   if(!ok){palS.hinFalsch[k]=1;palS.q.push(k)}
   document.querySelectorAll('#view-lernen .opt').forEach(b=>{
     b.disabled=true;
@@ -5360,6 +5406,9 @@ function palPruefen(aufgeben){
   const ok=u.stufe!=='falsch';
   const td=todayStr();S.days[td]=(S.days[td]||0)+1;palS.karten++;
   if(ok)palS.rueckOk++;else palS.rueckFalsch[k]=1;
+  /* Falsch oder nur mit Tipp: unsicher. Sauber in einer Prüfung: sitzt. */
+  if(!ok||palS.tipp[k])palWackMerk(palS.sz.id,k,w);
+  else if(palS.pruef)palWackLos(w);
   if(inp){inp.disabled=true;inp.classList.add(ok?'inp-ok':'inp-no')}
   $('#palfb').innerHTML='<div class="fb '+(ok?'fb-ok':'fb-no')+'">'+
     (u.stufe==='ok'?'✓ Richtig – ':u.stufe==='fast'?'≈ Fast – ':'✗ Hier lag ')+
@@ -5388,7 +5437,7 @@ function palFertig(){
   actMark('palast');
   save(true);
   const naechste=SZENEN.find(x=>!(S.szenen||{})[x.id]);
-  palS=null;
+  palS=null;palSichern();
   $('#view-lernen').innerHTML='<div class="hero"><div class="done-mark">'+ps.sz.ic+'</div>'+
     '<div class="due-line">'+acc(esc(ps.sz.t))+' steht!</div>'+
     '<div class="sumgrid">'+
@@ -5401,6 +5450,162 @@ function palFertig(){
     '<div class="sub" style="text-align:left;margin-top:6px">🔔 Die App fragt den Ort <b>'+palWann(S.szenen[ps.sz.id].f)+'</b> ab – danach in wachsenden Abständen: 1 · 2 · 4 · 8 · 16 · 32 · 64 Tage.</div>'+
     (naechste?'<button class="btn btn-primary" onclick="startPalast(\''+naechste.id+'\')">Nächster Ort: '+naechste.ic+' '+esc(naechste.de)+'</button><br>':'')+
     '<button class="btn-ghost" onclick="startPalast(\''+ps.sz.id+'\')">Diesen Ort wiederholen</button><br>'+
+    palSchwKnopf()+
+    '<button class="btn-ghost" onclick="renderPalast()">Alle Orte</button></div>';
+}
+
+/* --- Laufenden Rundgang sichern ---
+   Handybrowser beenden Seiten im Hintergrund gern ganz. Damit ein halber
+   Rundgang dann nicht verloren ist, steht er bei jedem Schritt im Speicher. */
+const PAL_LAUF='russisch-palast-lauf';
+function palSichern(){
+  try{
+    if(!palS){localStorage.removeItem(PAL_LAUF);return}
+    const o=Object.assign({},palS,{tag:todayStr(),sz:palS.sz.id});
+    delete o.ws;delete o.opts;
+    if(o.liste)o.liste=o.liste.map(x=>({s:x.sz.id,k:x.k,n:x.n}));
+    localStorage.setItem(PAL_LAUF,JSON.stringify(o));
+    save(true);   /* Antworten bis hierher (Fehler, Tageszähler) gleich mit sichern */
+  }catch(e){}
+}
+function palLaden(){
+  try{
+    const o=JSON.parse(localStorage.getItem(PAL_LAUF)||'null');
+    if(!o||o.tag!==todayStr())return false;   /* von gestern: lieber neu anfangen */
+    const sz=SZENEN.find(x=>x.id===o.sz);
+    if(!sz)return false;
+    o.sz=sz;delete o.tag;
+    if(o.liste){
+      o.liste=o.liste.map(x=>{const z=SZENEN.find(y=>y.id===x.s);return z?{sz:z,k:x.k,n:x.n,w:palWoerter(z)[x.k]}:null});
+      if(o.liste.some(x=>!x||!x.w))return false;
+    }else{
+      o.ws=palWoerter(sz);
+      if(o.ws.some(w=>!w))return false;
+    }
+    palS=o;return true;
+  }catch(e){return false}
+}
+
+/* --- Unsichere Wörter ---
+   S.palWack merkt sich je Wort, an welcher Station es gewackelt hat und wie
+   oft (n). Jede saubere Antwort zieht eins ab; bei null gilt es als sicher
+   und bleibt als Vermerk stehen, damit es nicht über den Zyklus sofort
+   wieder hereinrutscht. Dazu kommen Wörter gelernter Orte, die im Zyklus
+   noch ganz unten stehen oder Problemwörter sind. */
+const PAL_SCHW_MAX=16;
+function palWackMerk(szId,k,w){
+  if(!S.palWack)S.palWack={};
+  const e=S.palWack[w.i]||{n:0};
+  e.s=szId;e.k=k;e.n=Math.min(5,(e.n||0)+1);e.d=todayStr();delete e.ok;
+  S.palWack[w.i]=e;
+}
+function palWackLos(w){
+  if(!S.palWack)S.palWack={};
+  const e=S.palWack[w.i]||{n:1};
+  e.n=Math.max(0,(e.n||0)-1);
+  if(!e.n)e.ok=todayStr();
+  S.palWack[w.i]=e;
+}
+function palSchwachListe(){
+  const out=[];
+  SZENEN.forEach(sz=>{
+    const gelernt=(S.szenen||{})[sz.id];
+    palWoerter(sz).forEach((w,k)=>{
+      if(!w)return;
+      const e=(S.palWack||{})[w.i],pr=S.prog[w.i];
+      const rein=e?e.n>0:!!(gelernt&&pr&&(isProblem(pr)||pr.b<=1));
+      if(rein)out.push({sz,k,w,n:e?e.n:0});
+    });
+  });
+  return out;
+}
+/* Was am Ort fehlte, kommt auch als einzelne Karte früher wieder. */
+function palKarteVorziehen(w){
+  const pr=S.prog[w.i];
+  if(!pr)return;
+  pr.iv=Math.max(1,Math.round((pr.iv||1)/2));
+  if(!pr.d||pr.d>addDays(1))pr.d=addDays(1);
+  pr.w=(pr.w||0)+1;
+}
+function palSchwKnopf(){
+  const n=palSchwachListe().length;
+  return n?'<button class="btn-ghost" onclick="startPalSchwach()">🎯 Unsichere Wörter üben ('+n+')</button><br>':'';
+}
+function startPalSchwach(){
+  const alle=palSchwachListe();
+  if(!alle.length){renderPalast();return}
+  const reihe=SZENEN.map(x=>x.id);
+  /* Die wackligsten zuerst auswählen, dann als Rundgang ordnen: Ort für Ort, Station für Station. */
+  const wahl=alle.slice().sort((a,b)=>b.n-a.n).slice(0,PAL_SCHW_MAX)
+    .sort((a,b)=>reihe.indexOf(a.sz.id)-reihe.indexOf(b.sz.id)||a.k-b.k);
+  sess=null;quiz=null;wsess=null;
+  palS={phase:'schwach',liste:wahl,q:wahl.map((x,j)=>j),i:0,ok:0,falsch:{},tipp:{},karten:0,sz:wahl[0].sz};
+  palRender();
+}
+function palSchwachFrage(){
+  const j=palS.q[palS.i],it=palS.liste[j];
+  palS.sz=it.sz;palS.antwort=false;
+  $('#view-lernen').innerHTML=palKopf(Math.min(palS.i+1,palS.q.length),palS.q.length,'🎯 Unsichere Wörter')+
+    palPunkte(it.k)+
+    '<div class="palort">📍 Station '+(it.k+1)+' · '+esc(it.sz.st[it.k][0])+'</div>'+
+    '<div class="qlabel">'+palFrage(it.sz)+(it.sz.a==='a'?' <span style="opacity:.6">(Grundform auf -ый/-ий/-ой)</span>':'')+'</div>'+
+    '<div id="paltipp"></div>'+
+    '<div class="type-row"><input id="palInp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="по-русски …">'+
+    '<button class="check-btn" onclick="palSchwPruefen()">Prüfen</button></div>'+
+    '<div style="margin-top:10px"><button class="btn-ghost" onclick="palSchwHinweis()">💡 Tipp</button> '+
+    '<button class="btn-ghost" onclick="palSchwPruefen(true)">Zeigen</button></div>'+
+    '<div id="palfb"></div></div>';
+  const inp=$('#palInp');
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter')palSchwPruefen()});
+  setTimeout(()=>{try{inp.focus()}catch(e){}},50);
+}
+function palSchwHinweis(){
+  if(palS.antwort)return;
+  const j=palS.q[palS.i],w=palS.liste[j].w;
+  palS.tipp[j]=1;
+  const erster=[...normRu(w.r)][0]||'';
+  $('#paltipp').innerHTML='<div class="sub">'+(piktoOf(w)||'')+' '+esc(w.d)+' · fängt mit <b>'+esc(erster)+'</b> an</div>';
+}
+function palSchwPruefen(aufgeben){
+  if(palS.antwort)return;
+  const j=palS.q[palS.i],it=palS.liste[j],w=it.w;
+  const inp=$('#palInp');
+  const v=aufgeben?'':normRu(inp?inp.value:'');
+  if(!aufgeben&&!v)return;
+  palS.antwort=true;
+  const u=aufgeben?{stufe:'falsch'}:tippUrteil(v,normRu(w.r),w.r);
+  const ok=u.stufe!=='falsch';
+  const td=todayStr();S.days[td]=(S.days[td]||0)+1;palS.karten++;
+  if(!ok){
+    /* Einmal hinten anstellen; der Zyklus holt die Karte morgen auch nach vorn. */
+    if(!palS.falsch[j]){palS.falsch[j]=1;palS.q.push(j);palWackMerk(it.sz.id,it.k,w);palKarteVorziehen(w)}
+  }else if(!palS.falsch[j]&&!palS.tipp[j]){palS.ok++;palWackLos(w)}
+  if(inp){inp.disabled=true;inp.classList.add(ok?'inp-ok':'inp-no')}
+  $('#palfb').innerHTML='<div class="fb '+(ok?'fb-ok':'fb-no')+'">'+
+    (u.stufe==='ok'?'✓ Richtig – ':u.stufe==='fast'?'≈ Fast – ':'✗ Hier war ')+
+    (piktoOf(w)||'')+' <b>'+acc(esc(w.r))+'</b> – '+esc(w.d)+'</div>'+
+    (u.note?'<div class="sub">'+u.note+'</div>':'')+
+    (!ok&&palS.q.filter(x=>x===j).length>1?'<div class="sub">Das Wort kommt am Ende dieser Runde nochmal.</div>':'')+
+    '<div class="grade on grade1"><button class="'+(ok?'g-k':'g-w')+'" onclick="palSchwWeiter()">'+(palS.i<palS.q.length-1?'Weiter':'Abschliessen')+'</button></div>';
+  if(sndOn())speak(w.r);
+}
+function palSchwWeiter(){
+  palS.i++;
+  if(palS.i>=palS.q.length){palSchwFertig();return}
+  palRender();
+}
+function palSchwFertig(){
+  const ps=palS,ges=ps.liste.length;
+  actMark('palschwach');
+  save(true);
+  palS=null;palSichern();
+  const rest=palSchwachListe().length;
+  $('#view-lernen').innerHTML='<div class="hero"><div class="done-mark">🎯</div>'+
+    '<div class="due-line">'+ps.ok+' von '+ges+' sauber</div>'+
+    '<div class="sub">'+(rest?'In deinen Orten wackeln noch <b>'+rest+'</b> Wörter.':'Alles, was gewackelt hat, steht wieder an seiner Station.')+'</div>'+
+    '<div class="palroute pal-ende">'+ps.liste.map((x,j)=>'<span class="pe-st">'+(ps.falsch[j]?'✗':ps.tipp[j]?'💡':'✓')+' '+x.sz.ic+' '+esc(x.sz.st[x.k][0])+': '+acc(esc(x.w.r))+'</span>').join('')+'</div>'+
+    '<div class="sub" style="text-align:left;margin-top:10px">Was sauber kam, gilt als sicher. Was daneben ging oder nur mit Tipp kam, bleibt auf der Liste und kommt morgen auch als Karte.</div>'+
+    (rest?'<button class="btn btn-primary" onclick="startPalSchwach()">Nächste Runde</button><br>':'')+
     '<button class="btn-ghost" onclick="renderPalast()">Alle Orte</button></div>';
 }
 
@@ -5420,15 +5625,11 @@ function palPruefFertig(){
   ps.ws.forEach((w,k)=>{
     if(!ps.rueckFalsch[k])return;
     verloren.push(w);
-    const pr=S.prog[w.i];
-    if(!pr)return;
-    pr.iv=Math.max(1,Math.round((pr.iv||1)/2));
-    if(!pr.d||pr.d>addDays(1))pr.d=addDays(1);
-    pr.w=(pr.w||0)+1;
+    palKarteVorziehen(w);
   });
   actMark('palpruef');
   save(true);
-  palS=null;
+  palS=null;palSichern();
   const naechste=palFaellig()[0];
   const leiter='<div class="palleiter">'+PAL_STUFEN.map((n,j)=>
     '<span class="pl-s'+(j<e.st?' pl-ok':'')+(j===e.st?' pl-jetzt':'')+'">'+n+'</span>').join('')+'</div>';
@@ -5446,6 +5647,7 @@ function palPruefFertig(){
     (verloren.length?'<div class="sub" style="text-align:left;margin-top:10px">📥 '+verloren.map(w=>acc(esc(w.r))).join(', ')+' '+(verloren.length===1?'kommt':'kommen')+' morgen auch als Karte in СЛОВА́.</div>':'')+
     (naechste?'<button class="btn btn-primary" onclick="startPalPruef(\''+naechste.id+'\')">Nächste Prüfung: '+naechste.ic+' '+esc(naechste.de)+'</button><br>':'')+
     (urteil==='zurueck'?'<button class="'+(naechste?'btn-ghost':'btn btn-primary')+'" onclick="startPalast(\''+ps.sz.id+'\')">Ort neu einprägen</button><br>':'')+
+    palSchwKnopf()+
     '<button class="btn-ghost" onclick="renderPalast()">Alle Orte</button></div>';
 }
 
@@ -6078,7 +6280,8 @@ function finishAbc(){
 function tab(name){
   document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name));
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='view-'+name));
-  if(name==='lernen'&&!sess)renderHome();
+  /* Nur die Startseite auffrischen – eine laufende Übung bleibt stehen. */
+  if(name==='lernen'&&!sess&&(!$('#view-lernen').innerHTML.trim()||$('#homeHero')))renderHome();
   if(name==='liste')renderList();
   if(name==='kognaten')renderCogs();
   if(name==='statistik')renderStats();
@@ -6298,9 +6501,10 @@ function buildAppNav(cur){
     renderList();
   });
   bridgeHinweis();   /* was СЕРИА́Л hinterlegt hat, wandert beim Start herein */
-  renderHome();
+  /* Hat das Handy die Seite mitten im Rundgang beendet, geht es dort weiter. */
+  if(palLaden())palRender();else renderHome();
   /* Auch abholen, wenn СЕРИА́Л in einem anderen Tab weiterläuft und man zurückwechselt */
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){bridgeHinweis();if(!sess&&!radio)renderHome()}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){bridgeHinweis();if(!sess&&!radio&&$('#homeHero'))renderHome()}});
 })();
 
 /* Offline-Modus: Service Worker cached alle vier Apps (nur auf der Webseite aktiv) */
