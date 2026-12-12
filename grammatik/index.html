@@ -177,6 +177,27 @@ textarea#bakBox{width:100%;min-height:110px;border:1px solid var(--frost);border
 .lesson table.rt td,.lesson table.rt th{font-size:.8rem}
 .rulebtn{background:var(--mala-soft);color:var(--mala);font-size:.75rem;font-weight:700;padding:5px 12px;border-radius:99px;white-space:nowrap}
 .rulebtn:hover{background:#D3E8E1}
+.ppfall{display:inline-block;border-radius:99px;padding:3px 11px;font-size:.78rem;font-weight:700;letter-spacing:.01em}
+.pf-G{background:#FBEBD5;color:#8A5A0B}.pf-D{background:#DFF1E9;color:#1E6B52}.pf-A{background:#DCE6F8;color:#1F3F86}
+.pf-I{background:#EEE3F6;color:#5B2C7E}.pf-P{background:#F8DDE2;color:#8A2236}
+.ppleg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}
+.pphome{border-color:var(--mala);border-width:1.5px}
+.pplist{display:flex;flex-direction:column;gap:8px}
+.pprow{background:var(--card);border:1px solid var(--frost);border-radius:12px;padding:10px 14px;display:flex;gap:14px;align-items:center}
+.pprow-p{font-family:var(--serif);font-weight:700;font-size:1.35rem;min-width:3.2em}
+.pprow-m{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--ink-soft)}
+.pprow-u span:last-child{margin-left:4px}
+.ppkarte{text-align:center}
+.pp-p{font-family:var(--serif);font-size:3rem;font-weight:700;line-height:1.1;margin-top:14px}
+.pp-p .acc,.pprow-p .acc{color:var(--mala)}
+.pp-plus{margin-top:8px;font-size:1.1rem;font-weight:700;color:var(--ink-soft)}
+.pp-plus .ppfall{font-size:.95rem;padding:4px 14px}
+.pp-fr{margin-top:14px;font-weight:700;font-size:1.05rem}
+.pp-b{color:var(--ink-soft);margin-top:2px}
+.pp-bsp{margin:16px auto 0;max-width:30em;border-left:3px solid var(--mala);padding:4px 0 4px 12px;text-align:left}
+.pp-ru{font-family:var(--serif);font-weight:700;font-size:1.2rem}
+.pp-zweit{margin-top:12px;font-size:.84rem;color:var(--amber);font-weight:600}
+.ppkarte .expl{margin-top:14px}
 .ovl{position:fixed;inset:0;background:rgba(20,24,31,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:12px;animation:fadeUp .2s ease}
 .ovl-in{background:var(--paper);border-radius:16px;max-width:600px;width:100%;max-height:86vh;overflow-y:auto;padding:16px}
 .ovl-top{display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;background:var(--paper);padding-bottom:8px}
@@ -2414,6 +2435,136 @@ hoefl:"<h4>Höflichkeit steckt in der Satzform</h4>\nIm Russischen gibt es kein 
 };
 
 /* ================= Zustand ================= */
+/* ================= Präpositionen-Training ================= */
+/* Fünf Stufen, die häufigsten zuerst. Jede Präposition wird in vier Aufgabenarten
+   geübt: Fall erkennen → Form wählen → Präposition wählen → Satz übersetzen.
+   Die Aufgaben laufen über dieselbe Technik wie die Themen (S.it, Tippen nach
+   zwei Treffern, Mix) – sie hängen nur an einem eigenen Pseudo-Thema 'pp'. */
+/* PP-DATEN-ANFANG (aus werkzeuge/praep_daten.js) */
+const PP_STUFEN=[{"n":1,"t":"Die großen Fünf","s":"в · на · с · о · у – die brauchst du in jedem Satz"},{"n":2,"t":"Woher, wohin, für wen","s":"к · по · из · от · до · для · без"},{"n":3,"t":"Ort und Zeit","s":"за · под · над · пе́ред · ме́жду · че́рез · по́сле"},{"n":4,"t":"Rund um den Genitiv","s":"о́коло · вокру́г · ми́мо · напро́тив · кро́ме · вме́сто · про́тив · из-за"},{"n":5,"t":"Feinheiten","s":"с + Genitiv · при · благодаря́ · среди́ · несмотря́ на · вдоль"}];
+const PRAEP=[{"id":"v","p":"в","st":1,"m":"Vor schwierigen Konsonanten wird в zu во: во вто́рник, во Фра́нции.","u":[{"f":"P","fr":"Wo?","b":"in (Ort)","bsp":["Мы в па́рке.","Wir sind im Park."],"g":[{"q":"Она́ рабо́тает в ___.","b":"банк","a":"ба́нке","x":["банк","ба́нка","ба́нком"],"de":"Sie arbeitet in einer Bank."},{"q":"Ключи́ в ___.","b":"су́мка","a":"су́мке","x":["су́мку","су́мки","су́мкой"],"de":"Die Schlüssel sind in der Tasche."}],"t":{"de":"Ich wohne in Berlin.","w":["Я","живу́","в","Берли́не"],"d":["Берли́н","на"]}},{"f":"A","fr":"Wohin? · Wann? (Wochentag)","b":"in, nach (Richtung); am (Wochentag)","bsp":["Я е́ду в Берли́н.","Ich fahre nach Berlin."],"g":[{"q":"За́втра мы идём в ___.","b":"шко́ла","a":"шко́лу","x":["шко́ле","шко́лы","шко́лой"],"de":"Morgen gehen wir in die Schule."},{"q":"Дава́й встре́тимся в ___.","b":"суббо́та","a":"суббо́ту","x":["суббо́те","суббо́ты","суббо́той"],"de":"Lass uns uns am Samstag treffen.","h":"Wochentage: в + Akkusativ"}],"t":{"de":"Ich fahre am Freitag nach Moskau.","w":["Я","е́ду","в","Москву́","в","пя́тницу"],"d":["Москве́","пя́тнице"],"alt":[["Я","е́ду","в","пя́тницу","в","Москву́"]]}}],"w":{"q":"Ты сейча́с ___ Берли́не?","a":"в","x":["на","у","с"],"de":"Bist du gerade in Berlin?"}},{"id":"na","p":"на","st":1,"m":"на steht bei Flächen und Ereignissen: на у́лице, на рабо́те, на конце́рте, на вокза́ле, на по́чте.","u":[{"f":"P","fr":"Wo?","b":"auf, an; bei (Arbeit, Ereignis)","bsp":["Кни́га на столе́.","Das Buch liegt auf dem Tisch."],"g":[{"q":"Па́па сейча́с на ___.","b":"рабо́та","a":"рабо́те","x":["рабо́ту","рабо́ты","рабо́той"],"de":"Papa ist gerade auf der Arbeit."},{"q":"Мы бы́ли на ___.","b":"конце́рт","a":"конце́рте","x":["конце́рт","конце́рта","конце́ртом"],"de":"Wir waren auf einem Konzert."}],"t":{"de":"Ich warte am Bahnhof.","w":["Я","жду","на","вокза́ле"],"d":["вокза́л","в"]}},{"f":"A","fr":"Wohin?","b":"auf, an, zu (Richtung)","bsp":["Положи́ кни́гу на стол.","Leg das Buch auf den Tisch."],"g":[{"q":"Я иду́ на ___.","b":"по́чта","a":"по́чту","x":["по́чте","по́чты","по́чтой"],"de":"Ich gehe zur Post."},{"q":"Пойдём на ___?","b":"вечери́нка","a":"вечери́нку","x":["вечери́нке","вечери́нки","вечери́нкой"],"de":"Gehen wir auf die Party?"}],"t":{"de":"Wir gehen ins Konzert.","w":["Мы","идём","на","конце́рт"],"d":["конце́рте","в"]}}],"w":{"q":"Я жду тебя́ ___ у́лице.","a":"на","x":["в","у","о"],"de":"Ich warte draußen auf dich."}},{"id":"s","p":"с","st":1,"m":"Vor schwierigen Konsonanten wird с zu со: со мной. Für Werkzeuge steht kein с: писа́ть ру́чкой (mit dem Stift schreiben).","u":[{"f":"I","fr":"Mit wem? Mit was?","b":"mit (zusammen mit)","bsp":["Я пью чай с молоко́м.","Ich trinke Tee mit Milch."],"g":[{"q":"Я гуля́ю с ___.","b":"соба́ка","a":"соба́кой","x":["соба́ку","соба́ки","соба́ке"],"de":"Ich gehe mit dem Hund spazieren."},{"q":"Он живёт с ___.","b":"брат","a":"бра́том","x":["бра́та","бра́ту","бра́те"],"de":"Er wohnt mit seinem Bruder zusammen."}],"t":{"de":"Ich möchte mit dir reden.","w":["Я","хочу́","поговори́ть","с","тобо́й"],"d":["тебя́","тебе́"]}}],"w":{"q":"Хо́чешь пойти́ ___ на́ми?","a":"с","x":["у","о","в"],"de":"Willst du mit uns mitkommen?"}},{"id":"o","p":"о","st":1,"m":"Vor Vokalen wird о zu об: об э́том. Vor мне: обо мне.","u":[{"f":"P","fr":"Worüber? Über wen?","b":"über, von (Thema)","bsp":["Я ду́маю о тебе́.","Ich denke an dich."],"g":[{"q":"Расскажи́ о ___!","b":"рабо́та","a":"рабо́те","x":["рабо́ту","рабо́ты","рабо́той"],"de":"Erzähl von deiner Arbeit!"},{"q":"Мы говори́м о ___.","b":"фильм","a":"фи́льме","x":["фильм","фи́льма","фи́льмом"],"de":"Wir sprechen über den Film."}],"t":{"de":"Sie träumt von einer Reise.","w":["Она́","мечта́ет","о","путеше́ствии"],"d":["путеше́ствие","путеше́ствия"]}}],"w":{"q":"Я ча́сто ду́маю ___ тебе́.","a":"о","x":["у","с","на"],"de":"Ich denke oft an dich."}},{"id":"u","p":"у","st":1,"m":"у + Genitiv heißt bei – und so sagt man „haben“: у меня́ есть (bei mir ist). Nach у bekommen он, она́, они́ ein н-: у него́, у неё, у них.","u":[{"f":"G","fr":"Bei wem? Wer hat?","b":"bei; „haben“","bsp":["У меня́ есть брат.","Ich habe einen Bruder."],"g":[{"q":"Я был у ___.","b":"врач","a":"врача́","x":["врач","врачу́","врачо́м"],"de":"Ich war beim Arzt."},{"q":"У ___ есть маши́на.","b":"сестра́","a":"сестры́","x":["сестра́","сестре́","сестру́"],"de":"Die Schwester hat ein Auto."}],"t":{"de":"Hast du einen Hund?","w":["У","тебя́","есть","соба́ка"],"d":["тебе́","соба́ку"]}}],"w":{"q":"Мы вчера́ бы́ли ___ дру́га.","a":"у","x":["о","с","в"],"de":"Wir waren gestern bei einem Freund."}},{"id":"k","p":"к","st":2,"m":"к steht bei Personen: zu jemandem hin. Zu Orten sagt man в oder на. Vor мне: ко мне.","u":[{"f":"D","fr":"Zu wem?","b":"zu (Person); gegen (Zeit)","bsp":["Приходи́ ко мне!","Komm zu mir!"],"g":[{"q":"Мне на́до к ___.","b":"врач","a":"врачу́","x":["врача́","врачо́м","врач"],"de":"Ich muss zum Arzt."},{"q":"Я е́ду к ___.","b":"ба́бушка","a":"ба́бушке","x":["ба́бушку","ба́бушки","ба́бушкой"],"de":"Ich fahre zu Oma."}],"t":{"de":"Ich komme im März zu dir.","w":["Я","прие́ду","к","тебе́","в","ма́рте"],"d":["тебя́","март"],"alt":[["Я","в","ма́рте","прие́ду","к","тебе́"]]}}],"w":{"q":"Приходи́ ___ нам в го́сти!","a":"к","x":["у","от","по"],"de":"Komm uns besuchen!"}},{"id":"po","p":"по","st":2,"m":"по hat mehrere Bedeutungen: entlang (по у́лице), über ein Medium (по телефо́ну), regelmäßig (по суббо́там), im Fach (экза́мен по ру́сскому).","u":[{"f":"D","fr":"Wo entlang? Worüber (Medium)? Wann (regelmäßig)?","b":"entlang, durch; per; immer am","bsp":["Мы гуля́ем по па́рку.","Wir spazieren durch den Park."],"g":[{"q":"Поговори́м по ___?","b":"телефо́н","a":"телефо́ну","x":["телефо́на","телефо́не","телефо́ном"],"de":"Reden wir am Telefon?"},{"q":"По ___ я хожу́ в спортза́л.","b":"суббо́ты","a":"суббо́там","x":["суббо́ты","суббо́тах","суббо́тами"],"de":"Samstags gehe ich ins Fitnessstudio.","h":"regelmäßig: по + Dativ Plural"}],"t":{"de":"Wir spazieren durch die Stadt.","w":["Мы","гуля́ем","по","го́роду"],"d":["го́род","го́роде"]}}],"w":{"q":"Мы до́лго гуля́ли ___ го́роду.","a":"по","x":["к","из","до"],"de":"Wir sind lange durch die Stadt spaziert."}},{"id":"iz","p":"из","st":2,"m":"из ist das Gegenteil von в: в Берли́н (hinein) → из Берли́на (heraus). Herkunft: Я из Герма́нии.","u":[{"f":"G","fr":"Woher? (aus)","b":"aus","bsp":["Я из Герма́нии.","Ich komme aus Deutschland."],"g":[{"q":"Она́ прие́хала из ___.","b":"Москва́","a":"Москвы́","x":["Москву́","Москве́","Москво́й"],"de":"Sie ist aus Moskau gekommen."},{"q":"Я пью ко́фе из ___.","b":"ча́шка","a":"ча́шки","x":["ча́шку","ча́шке","ча́шкой"],"de":"Ich trinke Kaffee aus einer Tasse."}],"t":{"de":"Er kommt aus Russland.","w":["Он","из","Росси́и"],"d":["Росси́ю","Росси́я"]}}],"w":{"q":"Она́ ___ Кана́ды.","a":"из","x":["от","у","без"],"de":"Sie kommt aus Kanada."}},{"id":"ot","p":"от","st":2,"m":"от heißt von (weg) – vor allem von Personen: письмо́ от ма́мы. Zusammen mit до: от … до … (von … bis …).","u":[{"f":"G","fr":"Von wem? Von wo weg?","b":"von (Person, Ausgangspunkt)","bsp":["Э́то пода́рок от меня́.","Das ist ein Geschenk von mir."],"g":[{"q":"Я получи́л сообще́ние от ___.","b":"подру́га","a":"подру́ги","x":["подру́гу","подру́ге","подру́гой"],"de":"Ich habe eine Nachricht von einer Freundin bekommen."},{"q":"Оте́ль недалеко́ от ___.","b":"вокза́л","a":"вокза́ла","x":["вокза́л","вокза́лу","вокза́ле"],"de":"Das Hotel ist nicht weit vom Bahnhof."}],"t":{"de":"Das ist ein Brief von Mama.","w":["Э́то","письмо́","от","ма́мы"],"d":["ма́ма","из"]}}],"w":{"q":"Я получи́ла письмо́ ___ бра́та.","a":"от","x":["из","к","по"],"de":"Ich habe einen Brief von meinem Bruder bekommen."}},{"id":"do","p":"до","st":2,"m":"до heißt bis (Ort oder Zeit). До свида́ния heißt wörtlich: bis zum Wiedersehen.","u":[{"f":"G","fr":"Bis wohin? Bis wann?","b":"bis; vor (zeitlich)","bsp":["До за́втра!","Bis morgen!"],"g":[{"q":"Я рабо́таю до ___.","b":"ве́чер","a":"ве́чера","x":["ве́чер","ве́черу","ве́чером"],"de":"Ich arbeite bis zum Abend."},{"q":"Как дое́хать до ___?","b":"центр","a":"це́нтра","x":["центр","це́нтру","це́нтре"],"de":"Wie komme ich ins Zentrum?"}],"t":{"de":"Ich warte bis Samstag.","w":["Я","жду","до","суббо́ты"],"d":["суббо́ту","суббо́те"]}}],"w":{"q":"Магази́н рабо́тает ___ девяти́.","a":"до","x":["для","без","из"],"de":"Der Laden hat bis neun Uhr geöffnet."}},{"id":"dlja","p":"для","st":2,"m":"для heißt für (wen oder wozu). Aber „danke für“ heißt спаси́бо за!","u":[{"f":"G","fr":"Für wen? Wofür?","b":"für","bsp":["Э́то для тебя́.","Das ist für dich."],"g":[{"q":"Я купи́л цветы́ для ___.","b":"ма́ма","a":"ма́мы","x":["ма́му","ма́ме","ма́мой"],"de":"Ich habe Blumen für Mama gekauft."},{"q":"Э́то кни́га для ___.","b":"де́ти","a":"дете́й","x":["де́ти","де́тям","детьми́"],"de":"Das ist ein Buch für Kinder."}],"t":{"de":"Ich habe ein Geschenk für dich.","w":["У","меня́","есть","пода́рок","для","тебя́"],"d":["тебе́","за"]}}],"w":{"q":"Э́тот пода́рок ___ тебя́.","a":"для","x":["к","по","о"],"de":"Dieses Geschenk ist für dich."}},{"id":"bez","p":"без","st":2,"m":"без heißt ohne. Im Café: ко́фе без са́хара.","u":[{"f":"G","fr":"Ohne wen? Ohne was?","b":"ohne","bsp":["Я пью ко́фе без са́хара.","Ich trinke Kaffee ohne Zucker."],"g":[{"q":"Я не могу́ жить без ___.","b":"му́зыка","a":"му́зыки","x":["му́зыку","му́зыке","му́зыкой"],"de":"Ich kann nicht ohne Musik leben."},{"q":"Он пришёл без ___.","b":"зонт","a":"зонта́","x":["зонт","зонту́","зонто́м"],"de":"Er kam ohne Regenschirm."}],"t":{"de":"Tee ohne Zucker, bitte.","w":["Чай","без","са́хара","пожа́луйста"],"d":["са́хар","с"]}}],"w":{"q":"Я не могу́ ___ тебя́.","a":"без","x":["к","по","с"],"de":"Ich kann nicht ohne dich."}},{"id":"za","p":"за","st":3,"m":"за + Instrumental: hinter (wo?) und etwas holen. за + Akkusativ: für (Dank, Bezahlen) und hinter (wohin?).","u":[{"f":"I","fr":"Wo? (hinter) · Was holen?","b":"hinter; (etwas) holen","bsp":["Маши́на стои́т за до́мом.","Das Auto steht hinter dem Haus."],"g":[{"q":"Она́ сиди́т за ___.","b":"стол","a":"столо́м","x":["стол","стола́","столу́"],"de":"Sie sitzt am Tisch."},{"q":"Я схожу́ за ___.","b":"хлеб","a":"хле́бом","x":["хлеб","хле́ба","хле́бу"],"de":"Ich gehe Brot holen.","h":"за + Instrumental: etwas holen"}],"t":{"de":"Der Park ist hinter dem Hotel.","w":["Парк","за","оте́лем"],"d":["оте́ль","оте́ля"]}},{"f":"A","fr":"Wofür? · Wohin? (hinter)","b":"für (Dank, Preis); hinter (Richtung)","bsp":["Спаси́бо за пода́рок!","Danke für das Geschenk!"],"g":[{"q":"Спаси́бо за ___!","b":"приглаше́ние","a":"приглаше́ние","x":["приглаше́ния","приглаше́нию","приглаше́нием"],"de":"Danke für die Einladung!"},{"q":"Я заплачу́ за ___.","b":"ты","a":"тебя́","x":["тебе́","тобо́й","ты"],"de":"Ich bezahle für dich."}],"t":{"de":"Danke für den schönen Abend.","w":["Спаси́бо","за","прекра́сный","ве́чер"],"d":["ве́чера","для"]}}],"w":{"q":"Спаси́бо ___ по́мощь!","a":"за","x":["для","под","над"],"de":"Danke für die Hilfe!"}},{"id":"pod","p":"под","st":3,"m":"под heißt unter. Wie bei за: под + Instrumental (wo?), под + Akkusativ (wohin?) – am häufigsten ist der Instrumental.","u":[{"f":"I","fr":"Wo? (unter)","b":"unter","bsp":["Ко́шка спит под столо́м.","Die Katze schläft unter dem Tisch."],"g":[{"q":"Ту́фли под ___.","b":"крова́ть","a":"крова́тью","x":["крова́ть","крова́ти","крова́тей"],"de":"Die Schuhe sind unter dem Bett."},{"q":"Мы стоя́ли под ___.","b":"дождь","a":"дождём","x":["дождь","дождя́","дождю́"],"de":"Wir standen im Regen."}],"t":{"de":"Die Katze ist unter dem Sofa.","w":["Ко́шка","под","дива́ном"],"d":["дива́н","дива́не"]}}],"w":{"q":"Су́мка лежи́т ___ столо́м.","a":"под","x":["над","ме́жду","пе́ред"],"de":"Die Tasche liegt unter dem Tisch."}},{"id":"nad","p":"над","st":3,"m":"над heißt über, oberhalb (ohne zu berühren). Auch: рабо́тать над (an etwas arbeiten), смея́ться над (über jemanden lachen).","u":[{"f":"I","fr":"Wo? (über)","b":"über, oberhalb; an (arbeiten)","bsp":["Над го́родом луна́.","Über der Stadt steht der Mond."],"g":[{"q":"Ла́мпа виси́т над ___.","b":"стол","a":"столо́м","x":["стол","стола́","столе́"],"de":"Die Lampe hängt über dem Tisch."},{"q":"Я рабо́таю над ___.","b":"прое́кт","a":"прое́ктом","x":["прое́кт","прое́кта","прое́кте"],"de":"Ich arbeite an einem Projekt."}],"t":{"de":"Über dem Fluss ist eine Brücke.","w":["Над","реко́й","мост"],"d":["река́","реке́"]}}],"w":{"q":"Самолёт лети́т ___ го́родом.","a":"над","x":["под","за","ме́жду"],"de":"Das Flugzeug fliegt über der Stadt."}},{"id":"pered","p":"пе́ред","st":3,"m":"пе́ред heißt vor – räumlich oder kurz vor einer Zeit. Vor мной: передо мной.","u":[{"f":"I","fr":"Wo? Wann? (vor)","b":"vor (Ort; kurz vor)","bsp":["Я жду пе́ред вхо́дом.","Ich warte vor dem Eingang."],"g":[{"q":"Маши́на стои́т пе́ред ___.","b":"дом","a":"до́мом","x":["дом","до́ма","до́му"],"de":"Das Auto steht vor dem Haus."},{"q":"Я всегда́ чита́ю пе́ред ___.","b":"сон","a":"сном","x":["сон","сна","сну"],"de":"Ich lese immer vor dem Schlafen."}],"t":{"de":"Treffen wir uns vor dem Kino.","w":["Встре́тимся","пе́ред","кинотеа́тром"],"d":["кинотеа́тр","у"]}}],"w":{"q":"Я не́рвничаю ___ свида́нием.","a":"пе́ред","x":["над","за","под"],"de":"Ich bin vor dem Date nervös."}},{"id":"mezhdu","p":"ме́жду","st":3,"m":"ме́жду heißt zwischen – immer mit Instrumental. ме́жду на́ми heißt auch: unter uns.","u":[{"f":"I","fr":"Wo? (zwischen)","b":"zwischen","bsp":["Ме́жду на́ми всё хорошо́.","Zwischen uns ist alles gut."],"g":[{"q":"Апте́ка ме́жду ба́нком и ___.","b":"по́чта","a":"по́чтой","x":["по́чта","по́чты","по́чте"],"de":"Die Apotheke ist zwischen der Bank und der Post."},{"q":"Ме́жду ___ и мной нет секре́тов.","b":"ты","a":"тобо́й","x":["тебя́","тебе́","ты"],"de":"Zwischen dir und mir gibt es keine Geheimnisse."}],"t":{"de":"Das Café ist zwischen dem Park und dem Bahnhof.","w":["Кафе́","ме́жду","па́рком","и","вокза́лом"],"d":["па́рка","вокза́ла"]}}],"w":{"q":"Э́то оста́нется ___ на́ми.","a":"ме́жду","x":["над","под","за"],"de":"Das bleibt unter uns."}},{"id":"cherez","p":"че́рез","st":3,"m":"че́рез heißt durch, über (hinüber) – und bei Zeit: in (че́рез час = in einer Stunde).","u":[{"f":"A","fr":"Wodurch? · Wann? (in … Zeit)","b":"durch, über; in (Zeit)","bsp":["Я приду́ че́рез час.","Ich komme in einer Stunde."],"g":[{"q":"Мы идём че́рез ___.","b":"парк","a":"парк","x":["па́рка","па́рке","па́рком"],"de":"Wir gehen durch den Park."},{"q":"Я прие́ду че́рез ___.","b":"неде́ля","a":"неде́лю","x":["неде́ли","неде́ле","неде́лей"],"de":"Ich komme in einer Woche."}],"t":{"de":"In einer Woche sehen wir uns.","w":["Че́рез","неде́лю","мы","уви́димся"],"d":["неде́ле","по́сле"],"alt":[["Мы","уви́димся","че́рез","неде́лю"]]}}],"w":{"q":"По́езд прие́дет ___ два часа́.","a":"че́рез","x":["по́сле","до","за"],"de":"Der Zug kommt in zwei Stunden an."}},{"id":"posle","p":"по́сле","st":3,"m":"по́сле heißt nach – aber nur zeitlich. „Nach Berlin“ (Richtung) heißt в Берли́н!","u":[{"f":"G","fr":"Wann? (nach)","b":"nach (zeitlich)","bsp":["По́сле рабо́ты я свобо́ден.","Nach der Arbeit habe ich frei."],"g":[{"q":"Позвони́ мне по́сле ___.","b":"обе́д","a":"обе́да","x":["обе́д","обе́ду","обе́дом"],"de":"Ruf mich nach dem Mittagessen an."},{"q":"По́сле ___ мы пойдём в бар.","b":"фильм","a":"фи́льма","x":["фильм","фи́льму","фи́льме"],"de":"Nach dem Film gehen wir in eine Bar."}],"t":{"de":"Ich schreibe dir nach der Arbeit.","w":["Я","напишу́","тебе́","по́сле","рабо́ты"],"d":["рабо́ту","че́рез"],"alt":[["По́сле","рабо́ты","я","напишу́","тебе́"]]}}],"w":{"q":"Встре́тимся ___ рабо́ты?","a":"по́сле","x":["че́рез","за","ме́жду"],"de":"Treffen wir uns nach der Arbeit?"}},{"id":"okolo","p":"о́коло","st":4,"m":"о́коло heißt nahe bei – und vor Zahlen: ungefähr (о́коло ча́са = etwa eine Stunde).","u":[{"f":"G","fr":"Wo? (nahe bei) · Wie viel? (ungefähr)","b":"nahe bei; ungefähr","bsp":["Апте́ка о́коло до́ма.","Die Apotheke ist nahe beim Haus."],"g":[{"q":"Встре́тимся о́коло ___?","b":"вход","a":"вхо́да","x":["вход","вхо́ду","вхо́дом"],"de":"Treffen wir uns beim Eingang?"},{"q":"Я ждал о́коло ___.","b":"час","a":"ча́са","x":["час","ча́су","ча́сом"],"de":"Ich habe etwa eine Stunde gewartet."}],"t":{"de":"Das Hotel ist in der Nähe des Bahnhofs.","w":["Оте́ль","о́коло","вокза́ла"],"d":["вокза́л","вокза́ле"]}}],"w":{"q":"Я жду тебя́ ___ вхо́да.","a":"о́коло","x":["вокру́г","кро́ме","про́тив"],"de":"Ich warte beim Eingang auf dich."}},{"id":"vokrug","p":"вокру́г","st":4,"m":"вокру́г heißt rings um, um … herum. Steckt круг (Kreis) drin.","u":[{"f":"G","fr":"Wo? (rings um)","b":"um … herum","bsp":["Вокру́г о́зера есть доро́жка.","Um den See herum gibt es einen Weg."],"g":[{"q":"Мы гуля́ли вокру́г ___.","b":"о́зеро","a":"о́зера","x":["о́зеро","о́зеру","о́зере"],"de":"Wir sind um den See spaziert."},{"q":"Земля́ враща́ется вокру́г ___.","b":"Со́лнце","a":"Со́лнца","x":["Со́лнце","Со́лнцу","Со́лнцем"],"de":"Die Erde dreht sich um die Sonne."}],"t":{"de":"Um das Haus herum ist ein Garten.","w":["Вокру́г","до́ма","сад"],"d":["дом","до́му"]}}],"w":{"q":"Все стоя́ли ___ ёлки.","a":"вокру́г","x":["вме́сто","кро́ме","ми́мо"],"de":"Alle standen um den Tannenbaum herum."}},{"id":"mimo","p":"ми́мо","st":4,"m":"ми́мо heißt vorbei an. Oft mit Verben auf про-: проходи́ть ми́мо (vorbeigehen).","u":[{"f":"G","fr":"Woran vorbei?","b":"vorbei an","bsp":["Мы прошли́ ми́мо теа́тра.","Wir sind am Theater vorbeigegangen."],"g":[{"q":"Авто́бус е́дет ми́мо ___.","b":"музе́й","a":"музе́я","x":["музе́й","музе́ю","музе́ем"],"de":"Der Bus fährt am Museum vorbei."},{"q":"Он прошёл ми́мо ___.","b":"я","a":"меня́","x":["мне","мной","я"],"de":"Er ging an mir vorbei."}],"t":{"de":"Wir fahren an der Kirche vorbei.","w":["Мы","проезжа́ем","ми́мо","це́ркви"],"d":["це́рковь","це́рковью"]}}],"w":{"q":"Я проходи́л ___ твоего́ до́ма.","a":"ми́мо","x":["вме́сто","про́тив","кро́ме"],"de":"Ich bin an deinem Haus vorbeigegangen."}},{"id":"naprotiv","p":"напро́тив","st":4,"m":"напро́тив heißt gegenüber. Steckt про́тив (gegen) drin.","u":[{"f":"G","fr":"Wo? (gegenüber)","b":"gegenüber","bsp":["Я сижу́ напро́тив тебя́.","Ich sitze dir gegenüber."],"g":[{"q":"Апте́ка напро́тив ___.","b":"банк","a":"ба́нка","x":["банк","ба́нку","ба́нке"],"de":"Die Apotheke ist gegenüber der Bank."},{"q":"Она́ живёт напро́тив ___.","b":"шко́ла","a":"шко́лы","x":["шко́лу","шко́ле","шко́лой"],"de":"Sie wohnt gegenüber der Schule."}],"t":{"de":"Das Café ist gegenüber dem Hotel.","w":["Кафе́","напро́тив","оте́ля"],"d":["оте́ль","оте́лю"]}}],"w":{"q":"Сядь ___ меня́.","a":"напро́тив","x":["кро́ме","вме́сто","ми́мо"],"de":"Setz dich mir gegenüber."}},{"id":"krome","p":"кро́ме","st":4,"m":"кро́ме heißt außer. Typisch mit всё oder никто́: всё, кро́ме …","u":[{"f":"G","fr":"Außer wem? Außer was?","b":"außer","bsp":["Все пришли́, кро́ме Ива́на.","Alle kamen außer Iwan."],"g":[{"q":"Я ем всё, кро́ме ___.","b":"ры́ба","a":"ры́бы","x":["ры́бу","ры́бе","ры́бой"],"de":"Ich esse alles außer Fisch."},{"q":"Кро́ме ___, никто́ не зна́ет.","b":"ты","a":"тебя́","x":["тебе́","тобо́й","ты"],"de":"Außer dir weiß es niemand."}],"t":{"de":"Ich habe niemanden außer dir.","w":["У","меня́","никого́","нет","кро́ме","тебя́"],"d":["тебе́","без"]}}],"w":{"q":"Никто́, ___ тебя́, не зна́ет.","a":"кро́ме","x":["вокру́г","ми́мо","напро́тив"],"de":"Niemand außer dir weiß es."}},{"id":"vmesto","p":"вме́сто","st":4,"m":"вме́сто heißt statt, anstelle von. Steckt ме́сто (Platz) drin: an der Stelle von.","u":[{"f":"G","fr":"Statt wem? Statt was?","b":"statt, anstelle","bsp":["Я пью чай вме́сто ко́фе.","Ich trinke Tee statt Kaffee."],"g":[{"q":"Возьми́ сок вме́сто ___.","b":"вода́","a":"воды́","x":["во́ду","воде́","водо́й"],"de":"Nimm Saft statt Wasser."},{"q":"Я пойду́ вме́сто ___.","b":"брат","a":"бра́та","x":["брат","бра́ту","бра́том"],"de":"Ich gehe statt meines Bruders."}],"t":{"de":"Ich fahre mit dem Zug statt mit dem Flugzeug.","w":["Я","пое́ду","на","по́езде","вме́сто","самолёта"],"d":["самолёт","самолёте"]}}],"w":{"q":"Мо́жно чай ___ ко́фе?","a":"вме́сто","x":["ми́мо","вокру́г","напро́тив"],"de":"Kann ich Tee statt Kaffee haben?"}},{"id":"protiv","p":"про́тив","st":4,"m":"про́тив heißt gegen. Sehr häufig: Я не про́тив (Ich habe nichts dagegen).","u":[{"f":"G","fr":"Gegen wen? Gegen was?","b":"gegen","bsp":["Я не про́тив.","Ich habe nichts dagegen."],"g":[{"q":"Ты про́тив ___?","b":"э́тот план","a":"э́того пла́на","x":["э́тот план","э́тому пла́ну","э́тим пла́ном"],"de":"Bist du gegen diesen Plan?"},{"q":"Я ничего́ не име́ю про́тив ___.","b":"соба́ки","a":"соба́к","x":["соба́ки","соба́кам","соба́ками"],"de":"Ich habe nichts gegen Hunde."}],"t":{"de":"Ich bin gegen den Krieg.","w":["Я","про́тив","войны́"],"d":["война́","войну́"]}}],"w":{"q":"Ты ___ э́того?","a":"про́тив","x":["ми́мо","вокру́г","вме́сто"],"de":"Bist du dagegen?"}},{"id":"izza","p":"из-за","st":4,"m":"из-за nennt einen Grund, meist einen schlechten: из-за дождя́ (wegen des Regens). Für Gutes sagt man благодаря́.","u":[{"f":"G","fr":"Weswegen? (Grund)","b":"wegen","bsp":["Из-за дождя́ мы сиди́м до́ма.","Wegen des Regens sitzen wir zu Hause."],"g":[{"q":"Я опозда́л из-за ___.","b":"про́бка","a":"про́бки","x":["про́бку","про́бке","про́бкой"],"de":"Ich habe mich wegen eines Staus verspätet."},{"q":"Из-за ___ я не спал.","b":"шум","a":"шу́ма","x":["шум","шу́ме","шу́мом"],"de":"Wegen des Lärms habe ich nicht geschlafen."}],"t":{"de":"Wegen der Arbeit kann ich nicht.","w":["Из-за","рабо́ты","я","не","могу́"],"d":["рабо́ту","благодаря́"],"alt":[["Я","не","могу́","из-за","рабо́ты"]]}}],"w":{"q":"Мы опозда́ли ___ авто́буса.","a":"из-за","x":["вокру́г","ми́мо","напро́тив"],"de":"Wir haben uns wegen des Busses verspätet."}},{"id":"sg","p":"с","st":5,"m":"с + Genitiv ist das Gegenstück zu на: на рабо́ту (hin) → с рабо́ты (zurück). Auch Zeit: с утра́ (seit dem Morgen), с понеде́льника (ab Montag).","u":[{"f":"G","fr":"Woher? (von … weg) · Seit wann? Ab wann?","b":"von (herunter, zurück); seit, ab","bsp":["Я иду́ с рабо́ты.","Ich komme von der Arbeit."],"g":[{"q":"Возьми́ кни́гу со ___.","b":"стол","a":"стола́","x":["стол","столо́м","столе́"],"de":"Nimm das Buch vom Tisch."},{"q":"Я жду тебя́ с ___.","b":"у́тро","a":"утра́","x":["у́тро","у́тром","у́тру"],"de":"Ich warte seit dem Morgen auf dich."}],"t":{"de":"Ab Montag habe ich Urlaub.","w":["С","понеде́льника","у","меня́","о́тпуск"],"d":["понеде́льником","в"]}}],"w":{"q":"Когда́ ты придёшь ___ рабо́ты?","a":"с","x":["из","от","у"],"de":"Wann kommst du von der Arbeit?"}},{"id":"pri","p":"при","st":5,"m":"при heißt bei, in Anwesenheit von. Etwas gehoben: при мне (in meinem Beisein), при встре́че (beim Treffen).","u":[{"f":"P","fr":"Wobei? In wessen Beisein?","b":"bei, in Anwesenheit","bsp":["Не говори́ так при де́тях.","Sprich nicht so vor den Kindern."],"g":[{"q":"Расскажу́ при ___.","b":"встре́ча","a":"встре́че","x":["встре́чу","встре́чи","встре́чей"],"de":"Ich erzähle es beim Treffen."},{"q":"При ___ он молчи́т.","b":"она́","a":"ней","x":["её","неё","ей"],"de":"In ihrer Gegenwart schweigt er.","h":"Nach einer Präposition mit н-"}],"t":{"de":"Sprich nicht so vor mir.","w":["Не","говори́","так","при","мне"],"d":["меня́","со"]}}],"w":{"q":"Не руга́йся ___ ребёнке!","a":"при","x":["с","у","к"],"de":"Fluch nicht vor dem Kind!"}},{"id":"blagodarja","p":"благодаря́","st":5,"m":"благодаря́ nennt einen guten Grund: благодаря́ тебе́ (dank dir). Den schlechten nennt из-за: из-за тебя́.","u":[{"f":"D","fr":"Dank wem? Dank was?","b":"dank","bsp":["Благодаря́ тебе́ я говорю́ по-ру́сски.","Dank dir spreche ich Russisch."],"g":[{"q":"Я нашёл рабо́ту благодаря́ ___.","b":"друг","a":"дру́гу","x":["дру́га","дру́гом","друг"],"de":"Ich habe dank einem Freund Arbeit gefunden."},{"q":"Благодаря́ ___ мы не опозда́ли.","b":"ты","a":"тебе́","x":["тебя́","тобо́й","ты"],"de":"Dank dir sind wir nicht zu spät gekommen."}],"t":{"de":"Dank der App lerne ich jeden Tag.","w":["Благодаря́","приложе́нию","я","учу́сь","ка́ждый","день"],"d":["приложе́ния","из-за"]}}],"w":{"q":"Я не потеря́лся ___ тебе́.","a":"благодаря́","x":["из-за","среди́","вдоль"],"de":"Dank dir habe ich mich nicht verlaufen."}},{"id":"sredi","p":"среди́","st":5,"m":"среди́ heißt mitten unter. Steckt середи́на (Mitte) drin.","u":[{"f":"G","fr":"Wo? (mitten unter)","b":"unter, inmitten","bsp":["Среди́ друзе́й я чу́вствую себя́ как до́ма.","Unter Freunden fühle ich mich wie zu Hause."],"g":[{"q":"Среди́ ___ есть оди́н ру́сский.","b":"студе́нты","a":"студе́нтов","x":["студе́нты","студе́нтам","студе́нтами"],"de":"Unter den Studenten ist ein Russe."},{"q":"Она́ просну́лась среди́ ___.","b":"ночь","a":"но́чи","x":["ночь","но́чью","ноче́й"],"de":"Sie wachte mitten in der Nacht auf."}],"t":{"de":"Du bist die Schönste von allen.","w":["Ты","са́мая","краси́вая","среди́","всех"],"d":["все","всем"]}}],"w":{"q":"Ты лу́чшая ___ всех.","a":"среди́","x":["вдоль","благодаря́","несмотря́ на"],"de":"Du bist die Beste von allen."}},{"id":"nesmotrja","p":"несмотря́ на","st":5,"m":"несмотря́ на heißt trotz – wörtlich „nicht schauend auf“. Darum steht wie bei на (wohin?) der Akkusativ.","u":[{"f":"A","fr":"Trotz wem? Trotz was?","b":"trotz","bsp":["Несмотря́ на дождь, мы гуля́ли.","Trotz des Regens sind wir spazieren gegangen."],"g":[{"q":"Несмотря́ на ___, он пришёл.","b":"боле́знь","a":"боле́знь","x":["боле́зни","боле́знью","боле́зней"],"de":"Trotz der Krankheit ist er gekommen."},{"q":"Несмотря́ на ___, я сча́стлив.","b":"хо́лод","a":"хо́лод","x":["хо́лода","хо́лоду","хо́лодом"],"de":"Trotz der Kälte bin ich glücklich."}],"t":{"de":"Trotz allem liebe ich dich.","w":["Несмотря́","на","всё","я","люблю́","тебя́"],"d":["всего́","всем"]}}],"w":{"q":"Мы пошли́ гуля́ть, ___ хо́лод.","a":"несмотря́ на","x":["благодаря́","вдоль","среди́"],"de":"Wir sind trotz der Kälte spazieren gegangen."}},{"id":"vdol","p":"вдоль","st":5,"m":"вдоль heißt der Länge nach entlang: вдоль реки́. Kreuz und quer durch etwas hindurch heißt по + Dativ.","u":[{"f":"G","fr":"Wo entlang? (der Länge nach)","b":"entlang","bsp":["Мы гуля́ли вдоль реки́.","Wir sind am Fluss entlang spaziert."],"g":[{"q":"Вдоль ___ расту́т дере́вья.","b":"доро́га","a":"доро́ги","x":["доро́гу","доро́ге","доро́гой"],"de":"Entlang der Straße wachsen Bäume."},{"q":"Иди́ вдоль ___.","b":"бе́рег","a":"бе́рега","x":["бе́рег","бе́регу","бе́регом"],"de":"Geh am Ufer entlang."}],"t":{"de":"Wir fahren am Meer entlang.","w":["Мы","е́дем","вдоль","мо́ря"],"d":["мо́ре","по"]}}],"w":{"q":"Мы шли ___ реки́.","a":"вдоль","x":["среди́","благодаря́","при"],"de":"Wir gingen am Fluss entlang."}}];
+/* PP-DATEN-ENDE */
+const PP_FALL={G:'Genitiv',D:'Dativ',A:'Akkusativ',I:'Instrumental',P:'Präpositiv'};
+const PP_FOLGE=['G','D','A','I','P'];
+const PP_ART={fall:0,gap:1,wahl:2,tr:3};
+const PP_TOPIC={id:'pp',icon:'🧭',t:'Präpositionen',items:{}};
+const PP_KEYS={};
+(function(){
+  PRAEP.forEach(p=>{
+    const ks=PP_KEYS[p.st]||(PP_KEYS[p.st]=[]);
+    const add=(key,it)=>{it.pp=p.id;PP_TOPIC.items[key]=it;ks.push(key)};
+    p.u.forEach((u,j)=>{
+      const info=p.p+' + '+PP_FALL[u.f]+' · '+u.fr+' → '+u.b;
+      /* Fall erkennen: der richtige und drei andere, pro Gebrauch fest gewählt */
+      const andere=PP_FOLGE.filter(f=>f!==u.f),r=(p.id.length+j)%andere.length;
+      const drei=andere.slice(r).concat(andere.slice(0,r)).slice(0,3);
+      add(p.id+':'+u.f+':f',{type:'mc2',art:'fall',q:p.p+' + ___',o:[u.f].concat(drei).map(f=>PP_FALL[f]),a:0,
+        ask:'Welcher Fall folgt? – '+u.fr+' ('+u.b+')',de:u.bsp[0]+' – '+u.bsp[1],sp:u.bsp[0],e:p.m});
+      u.g.forEach((g,i)=>add(p.id+':'+u.f+':g'+i,Object.assign({},g,{type:'gap',art:'gap',e:info})));
+      add(p.id+':'+u.f+':t',{type:'puz',art:'tr',ask:'Übersetze ins Russische:',de:u.t.de,w:u.t.w,d:u.t.d||[],alt:u.t.alt||[],e:info});
+    });
+    add(p.id+':w',{type:'gap',art:'wahl',q:p.w.q,a:p.w.a,x:p.w.x,de:p.w.de,h:p.w.de,ask:'Welche Präposition passt?',
+      e:p.p+': '+p.u.map(u=>PP_FALL[u.f]+' – '+u.b).join(' · ')});
+  });
+})();
+function ppKeys(n){return n?(PP_KEYS[n]||[]):Object.keys(PP_TOPIC.items)}
+function ppProgress(n){const ks=ppKeys(n);let m=0;ks.forEach(k=>{m+=itemScore('pp',k)});return ks.length?Math.round(100*m/ks.length):0}
+function ppZahlen(n){
+  let ganz=0,halb=0,falsch=0;const ks=ppKeys(n);
+  ks.forEach(k=>{const st=itemStat('pp',k),sc=itemScore('pp',k);if(sc===1)ganz++;else if(sc)halb++;else if(st)falsch++});
+  return{ganz,halb,falsch,neu:ks.length-ganz-halb-falsch,n:ks.length};
+}
+function ppGesehen(n){return ppKeys(n).some(k=>itemStat('pp',k))}
+/* Die nächste Stufe öffnet ab 50 % – oder wenn man dort schon geübt hat. */
+function ppOffen(n){return n===1||ppProgress(n-1)>=50||ppGesehen(n)}
+function ppAktuell(){let a=1;PP_STUFEN.forEach(s=>{if(ppOffen(s.n))a=s.n});return a}
+function ppFallChip(f){return '<span class="ppfall pf-'+f+'">'+PP_FALL[f]+'</span>'}
+function ppHomeKarte(){
+  const p=ppProgress(),z=ppZahlen(),a=ppAktuell();
+  return '<button class="topic pphome" onclick="renderPraep()"><span class="ic">🧭</span>'+
+    '<span class="m"><span class="t">Präpositionen mit Fall</span><span class="s" style="display:block">'+
+    (z.neu===z.n?'33 Präpositionen in 5 Stufen – die häufigsten zuerst':'Stufe '+a+' von 5 · '+esc(bilanz(z)))+'</span>'+
+    '<span class="pbar"><i style="width:'+p+'%"></i></span></span><span class="pct">'+p+' %</span></button>';
+}
+function renderPraep(){
+  sess=null;
+  let html='<div class="hero"><div class="done-mark">🧭</div><div class="due-line">Präpositionen</div>'+
+    '<div class="sub" style="text-align:left;line-height:1.6;margin-top:10px">Jede Präposition verlangt einen bestimmten Fall. Du lernst sie in <b>fünf Stufen</b>, die häufigsten zuerst. '+
+    'Eine Runde geht vom Leichten zum Schweren: erst den <b>Fall</b> erkennen, dann die richtige <b>Form</b>, dann die passende <b>Präposition</b> – und zum Schluss einen ganzen <b>Satz übersetzen</b>.</div>'+
+    '<div class="ppleg">'+PP_FOLGE.map(ppFallChip).join('')+'</div>'+
+    '<button class="btn-ghost" onclick="showRule(\'pp\')">📋 Spickzettel: alle nach Fall</button></div>'+
+    '<div class="sect">Stufen</div>';
+  PP_STUFEN.forEach(st=>{
+    const offen=ppOffen(st.n),p=ppProgress(st.n),z=ppZahlen(st.n);
+    if(!offen){html+='<div class="topic" style="opacity:.55;cursor:default"><span class="ic">🔒</span><span class="m"><span class="t">Stufe '+st.n+' · '+esc(st.t)+'</span>'+
+      '<span class="s" style="display:block">'+acc(esc(st.s))+'</span><span class="s" style="display:block">Öffnet ab 50 % in Stufe '+(st.n-1)+' (jetzt '+ppProgress(st.n-1)+' %)</span></span></div>';return}
+    html+='<button class="topic" onclick="showPpStufe('+st.n+')"><span class="ic">'+(p===100?'✅':st.n)+'</span>'+
+      '<span class="m"><span class="t">Stufe '+st.n+' · '+esc(st.t)+'</span><span class="s" style="display:block">'+(z.neu===z.n?acc(esc(st.s)):esc(bilanz(z)))+'</span>'+
+      '<span class="pbar"><i style="width:'+p+'%"></i></span></span><span class="pct">'+p+' %</span></button>';
+  });
+  html+='<div style="text-align:center"><button class="btn-ghost" onclick="renderHome()">Zurück zur Übersicht</button></div>';
+  $('#view-lernen').innerHTML=html;window.scrollTo(0,0);
+}
+function showPpStufe(n){
+  if(!ppOffen(n)){renderPraep();return}
+  sess=null;
+  const st=PP_STUFEN.find(x=>x.n===n),p=ppProgress(n),neu=!ppGesehen(n);
+  const liste=PRAEP.filter(x=>x.st===n).map(x=>'<div class="pprow"><span class="pprow-p">'+acc(esc(x.p))+'</span><span class="pprow-m">'+
+    x.u.map(u=>'<span class="pprow-u">'+ppFallChip(u.f)+' <span>'+esc(u.b)+'</span></span>').join('')+'</span></div>').join('');
+  $('#view-lernen').innerHTML='<div class="hero"><div class="done-mark">🧭</div><div class="due-line">Stufe '+n+' · '+esc(st.t)+'</div>'+
+    '<div class="sub">'+ppKeys(n).length+' Aufgaben · '+p+' %<br>'+esc(bilanz(ppZahlen(n)))+'</div>'+
+    (neu?'<button class="btn btn-primary" onclick="ppKennen('+n+',0)">Erst kennenlernen</button><br><button class="btn-ghost" onclick="startPp('+n+')">Direkt üben</button>'
+        :'<button class="btn btn-primary" onclick="startPp('+n+')">Üben (12 Aufgaben)</button><br><button class="btn-ghost" onclick="ppKennen('+n+',0)">Karten nochmal ansehen</button>')+
+    '<br><button class="btn-ghost" onclick="renderPraep()">Alle Stufen</button></div>'+
+    '<div class="sect">In dieser Stufe</div><div class="pplist">'+liste+'</div>';
+  window.scrollTo(0,0);
+}
+/* Kennenlernen: eine Karte pro Präposition und Fall */
+function ppKarten(n){const out=[];PRAEP.filter(x=>x.st===n).forEach(x=>x.u.forEach((u,j)=>out.push({x,u,j})));return out}
+function ppKennen(n,i){
+  const ks=ppKarten(n);
+  if(i>=ks.length){startPp(n);return}
+  const {x,u,j}=ks[i];
+  const zweit=x.u.length>1?'<div class="pp-zweit">'+(j===0?'Diese Präposition hat '+x.u.length+' Fälle – der andere kommt gleich.':'Gleiche Präposition, anderer Fall: '+x.u.filter(v=>v!==u).map(v=>PP_FALL[v.f]+' bei „'+v.fr+'“').join(', ')+'.')+'</div>':'';
+  $('#view-lernen').innerHTML=
+    '<div class="sess-top"><span class="cnt">'+(i+1)+' / '+ks.length+'</span><div class="bar"><i style="width:'+Math.round(100*i/ks.length)+'%"></i></div>'+
+    '<button class="quit" onclick="showPpStufe('+n+')">Beenden</button></div>'+
+    '<div class="card ppkarte"><div class="badges"><span class="chip">Stufe '+n+' · kennenlernen</span></div>'+
+    '<div class="pp-p">'+acc(esc(x.p))+'</div><div class="pp-plus">+ '+ppFallChip(u.f)+'</div>'+
+    '<div class="pp-fr">'+esc(u.fr)+'</div><div class="pp-b">'+esc(u.b)+'</div>'+
+    '<div class="pp-bsp"><span class="pp-ru">'+acc(esc(u.bsp[0]))+'</span> <button class="speak" onclick="speak(PRAEP.find(p=>p.id===\''+x.id+'\').u['+j+'].bsp[0])">🔊</button>'+
+    '<div class="de">'+esc(u.bsp[1])+'</div></div>'+zweit+
+    (j===0?'<div class="expl">💡 '+acc(esc(x.m))+'</div>':'')+
+    '<div class="grade">'+(i+1<ks.length?'<button class="g-ok" onclick="ppKennen('+n+','+(i+1)+')">Weiter →</button>':'<button class="g-ok" onclick="startPp('+n+')">Jetzt üben →</button>')+'</div>'+
+    (i>0?'<div style="text-align:center"><button class="btn-ghost" onclick="ppKennen('+n+','+(i-1)+')">← zurück</button></div>':'')+'</div>';
+  window.scrollTo(0,0);
+  speak(u.bsp[0]);
+}
+/* Eine Runde: 9 Aufgaben zu Fall, Form und Präposition, dazu 3 Übersetzungen am Schluss.
+   Zuletzt falsch kommt zuerst dran, Gemeistertes zuletzt. */
+function startPp(n){
+  const gew=k=>{const st=itemStat('pp',k);return (st?(st.l===0?0:(st.c>=2?2:1)):0.5)+Math.random()*0.9};
+  const wahl=(ks,m)=>ks.map(k=>({k,w:gew(k)})).sort((a,b)=>a.w-b.w).slice(0,m).map(e=>e.k);
+  const ks=ppKeys(n),tr=ks.filter(k=>PP_TOPIC.items[k].art==='tr'),rest=ks.filter(k=>PP_TOPIC.items[k].art!=='tr');
+  const q=shuffle(wahl(rest,9).concat(wahl(tr,3))).sort((a,b)=>PP_ART[PP_TOPIC.items[a].art]-PP_ART[PP_TOPIC.items[b].art]);
+  sess={q:q.map(k=>({tid:'pp',k})),i:0,right:0,wrong:0,done:0,tid:null,pp:n};
+  renderItem();
+}
+function ppSpickzettel(){
+  let h='<h4>So liest du das</h4>Jede Präposition verlangt einen Fall. Manche haben zwei: dann entscheidet die Frage. '+
+    '<b>в, на</b>: Wo? → Präpositiv, Wohin? → Akkusativ. <b>за, под</b>: Wo? → Instrumental, Wohin? → Akkusativ.';
+  PP_FOLGE.forEach(f=>{
+    const zeilen=[];PRAEP.forEach(p=>p.u.forEach(u=>{if(u.f===f)zeilen.push('<b>'+acc(esc(p.p))+'</b> – '+esc(u.b)+' <i>(Stufe '+p.st+')</i>')}));
+    h+='<h4>'+ppFallChip(f)+'</h4>'+zeilen.join('<br>');
+  });
+  h+='<h4>Kleine Regeln</h4>'+
+    '• Nach einer Präposition bekommen он, она́, они́ ein н-: у него́, с ней, о них.<br>'+
+    '• Vor schwierigen Konsonanten: во, со, ко, обо – во вто́рник, со мной, ко мне, обо мне.<br>'+
+    '• Vor Vokalen wird о zu об: об э́том.<br>'+
+    '• Gegenstücke: в → из, на → с, к → от (hin → zurück).';
+  return h;
+}
+LESSONS.pp=ppSpickzettel();
 let S={it:{},streak:0,lastDay:null,frzDay:null,days:{},tot:{r:0,w:0}};
 let storeMode='none';
 function initStore(){
@@ -2541,6 +2692,7 @@ function gesehenPool(){
     if(tp.sec&&!aufbauOpen())return;          /* Gesperrtes bleibt gesperrt */
     tp.items.forEach((it,k)=>{if(itemStat(tp.id,k))out.push({tid:tp.id,k})});
   });
+  Object.keys(PP_TOPIC.items).forEach(k=>{if(itemStat('pp',k))out.push({tid:'pp',k})});
   return out;
 }
 function mixThemen(){
@@ -2560,8 +2712,8 @@ function startMix(){
   sess={q:shuffle(arr.slice(0,12).map(e=>e.r)),i:0,right:0,wrong:0,done:0,tid:null};
   renderItem();
 }
-function quitSession(){save(true);sess=null;renderHome()}
-function topicOf(ref){return TOPICS.find(t=>t.id===ref.tid)}
+function quitSession(){save(true);const pp=sess&&sess.pp;sess=null;if(pp)showPpStufe(pp);else renderHome()}
+function topicOf(ref){return ref.tid==='pp'?PP_TOPIC:TOPICS.find(t=>t.id===ref.tid)}
 
 function renderItem(){
   const ref=sess.q[sess.i],tp=topicOf(ref),it=tp.items[ref.k];
@@ -2577,11 +2729,11 @@ function renderItem(){
       (it.b?'<div class="baseword">(<b>'+acc(esc(it.b))+'</b>)</div>':'')+
       (it.h?'<div class="baseword" style="font-style:italic;font-size:.88rem">'+esc(it.h)+'</div>':'');
     if(typing){
-      front+='<div class="qlabel">Schreib die richtige Form:</div>'+typeHtml();
+      front+='<div class="qlabel">'+(it.art==='wahl'?'Schreib die passende Präposition:':'Schreib die richtige Form:')+'</div>'+typeHtml();
     }else{
       cur.opts=shuffle(it.x.concat([it.a]));
       cur.goodIdx=cur.opts.indexOf(it.a);
-      front+='<div class="qlabel">Welche Form passt?</div>'+
+      front+='<div class="qlabel">'+esc(it.ask||'Welche Form passt?')+'</div>'+
         '<div class="opts">'+cur.opts.map((o,k)=>'<button class="opt" data-k="'+k+'">'+acc(esc(o))+'</button>').join('')+'</div>';
     }
   }else if(itype==='mc2'){
@@ -2592,11 +2744,13 @@ function renderItem(){
       '<div class="qlabel">'+esc(it.ask||tp.ask||'Was passt?')+'</div>'+
       '<div class="opts">'+cur.opts.map((o,k)=>'<button class="opt" data-k="'+k+'">'+acc(esc(o))+'</button>').join('')+'</div>';
   }else{ /* puzzle */
-    cur.puz={picked:[],order:shuffle(it.w.map((w,k)=>k))};
-    front='<div class="qlabel" style="margin-top:4px">Baue den Satz:</div>'+
+    /* Zusätzliche falsche Kärtchen (d) machen das Übersetzen zur echten Fall-Entscheidung */
+    const alle=it.w.concat(it.d||[]);
+    cur.puz={picked:[],alle,order:shuffle(alle.map((w,k)=>k))};
+    front='<div class="qlabel" style="margin-top:4px">'+esc(it.ask||'Baue den Satz:')+'</div>'+
       '<div class="sent" style="font-size:1.15rem;font-family:var(--sans);font-weight:600">'+esc(it.de)+'</div>'+
       '<div class="built" id="builtRow"></div>'+
-      '<div class="tiles" id="tileRow">'+cur.puz.order.map(k=>'<button class="tile" data-k="'+k+'">'+acc(esc(it.w[k]))+'</button>').join('')+'</div>'+
+      '<div class="tiles" id="tileRow">'+cur.puz.order.map(k=>'<button class="tile" data-k="'+k+'">'+acc(esc(cur.puz.alle[k]))+'</button>').join('')+'</div>'+
       '<div class="grade"><button class="g-ok" id="puzCheck" style="background:var(--mala)">Prüfen</button></div>';
   }
   $('#view-lernen').innerHTML=
@@ -2653,7 +2807,7 @@ function checkTyped(){
 /* ---- Puzzle ---- */
 function wirePuzzle(){
   const upd=()=>{
-    $('#builtRow').innerHTML=cur.puz.picked.map((k,pi)=>'<button class="tile" data-pi="'+pi+'">'+acc(esc(cur.it.w[k]))+'</button>').join('')||'<span style="color:var(--ink-faint);font-size:.85rem;align-self:center">Tippe unten die Wörter an …</span>';
+    $('#builtRow').innerHTML=cur.puz.picked.map((k,pi)=>'<button class="tile" data-pi="'+pi+'">'+acc(esc(cur.puz.alle[k]))+'</button>').join('')||'<span style="color:var(--ink-faint);font-size:.85rem;align-self:center">Tippe unten die Wörter an …</span>';
     document.querySelectorAll('#builtRow .tile').forEach(b=>b.onclick=()=>{
       if(cur.answered)return;
       const pi=+b.dataset.pi;
@@ -2672,8 +2826,8 @@ function wirePuzzle(){
   $('#puzCheck').onclick=()=>{
     if(cur.answered)return;
     if(cur.puz.picked.length<cur.it.w.length)return;
-    const seq=cur.puz.picked.map(k=>cur.it.w[k]).join(' ');
-    const good=[cur.it.w.join(' ')].concat((cur.it.alt||[]).map(a=>a.join(' ')));
+    const seq=cur.puz.picked.map(k=>cur.puz.alle[k]).join(' ').toLowerCase();
+    const good=[cur.it.w.join(' ')].concat((cur.it.alt||[]).map(a=>a.join(' '))).map(x=>x.toLowerCase());
     resolveItem(good.indexOf(seq)>=0);
   };
   upd();
@@ -2682,6 +2836,7 @@ function wirePuzzle(){
 /* ---- Auswertung ---- */
 function speakCur(){
   const it=cur.it;
+  if(it.sp){speak(it.sp);return}
   if(cur.itype==='gap')speak(it.q.replace('___',it.a));
   else if(cur.itype==='mc2')speak(it.q.replace('___',it.o[it.a]));
   else speak(it.w.join(' '));
@@ -2741,7 +2896,10 @@ function finishSession(){
     '<div class="sumbox"><b style="color:var(--mala)">'+sess.right+'</b><span>gelöst</span></div>'+
     '<div class="sumbox"><b style="color:var(--kalina)">'+sess.wrong+'</b><span>zum Üben</span></div>'+
     '</div>'+
-    (sess.tid?'<button class="btn btn-primary" onclick="startTopic(\''+sess.tid+'\')">Gleiches Thema nochmal</button><br>':'<button class="btn btn-primary" onclick="startMix()">Noch ein Mix</button><br>')+
+    (sess.pp?'<button class="btn btn-primary" onclick="startPp('+sess.pp+')">Diese Stufe nochmal</button><br>'+
+      (sess.pp<PP_STUFEN.length&&ppProgress(sess.pp)>=50?'<div class="sub" style="margin-top:10px">🔓 Stufe '+(sess.pp+1)+' ist offen.</div>':'')+
+      '<button class="btn-ghost" onclick="renderPraep()">Zu den Stufen</button><br>':
+     sess.tid?'<button class="btn btn-primary" onclick="startTopic(\''+sess.tid+'\')">Gleiches Thema nochmal</button><br>':'<button class="btn btn-primary" onclick="startMix()">Noch ein Mix</button><br>')+
     '<button class="btn-ghost" onclick="renderHome()">Zur Übersicht</button></div>';
   sess=null;
 }
@@ -2767,6 +2925,7 @@ function renderHome(){
       ?'<button class="btn btn-primary" onclick="startMix()">🎲 Mix-Training (12 Aufgaben)</button>'+
        '<div class="sub" style="margin-top:8px;font-size:.78rem">Gemischt aus <b>'+mixN+'</b> Aufgaben, die du schon geübt hast'+(mixT>1?' – aus '+mixT+' Themen':'')+'. Nichts Neues.</div>'
       :'<div class="sub" style="margin-top:8px;font-size:.78rem">Der Mix wiederholt nur, was du schon geübt hast – dafür brauchst du erst ein paar Aufgaben aus einem Thema unten.</div>')+'</div>'+
+    '<div class="sect">Präpositionen</div>'+ppHomeKarte()+
     '<div class="sect">Basis</div>';
   TOPICS.filter(t=>!t.sec).forEach(tp=>{html+=topicCard(tp)});
   const karte=tp=>open?topicCard(tp):
@@ -2796,7 +2955,7 @@ function showTopic(tid){
 }
 function showRule(tid){
   if(!LESSONS[tid])return;
-  const tp=TOPICS.find(t=>t.id===tid);
+  const tp=tid==='pp'?{icon:'📋',t:'Präpositionen nach Fall'}:TOPICS.find(t=>t.id===tid);
   const d=document.createElement('div');
   d.className='ovl';
   d.onclick=e=>{if(e.target===d)d.remove()};
@@ -2824,6 +2983,8 @@ function renderStats(){
   TOPICS.filter(t=>t.sec===2).forEach(tp=>{html+=trow(tp)});
   html+='<div class="sect">Fortgeschritten'+(aufbauOpen()?'':' 🔒')+'</div>';
   TOPICS.filter(t=>t.sec===3).forEach(tp=>{html+=trow(tp)});
+  html+='<div class="sect">Präpositionen</div>'+PP_STUFEN.map(st=>{const p=ppProgress(st.n);
+    return '<div class="trow"><span class="ic">🧭</span><span class="n">Stufe '+st.n+' · '+esc(st.t)+'</span><span class="pb"><i style="width:'+p+'%"></i></span><span class="pc">'+p+' %</span></div>'}).join('');
   html+='<p class="hint">„Gemeistert“ heißt: mindestens 2× richtig gelöst und beim letzten Mal richtig. Gemeisterte Lücken-Aufgaben musst du tippen statt klicken – so bleibt es fordernd.</p>';
   $('#view-statistik').innerHTML=html;
 }
