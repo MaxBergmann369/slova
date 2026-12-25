@@ -193,6 +193,32 @@ nav{position:sticky;top:0;z-index:20;background:var(--paper);padding:10px 0 12px
 .pfw-r button.richtig{background:#DFF1E9;border-color:#1E6B52;color:#1E6B52}
 .pfw-r button.falsch{background:#F8DDE2;border-color:#8A2236;color:#8A2236}
 .palfalltxt{font-size:13.5px;line-height:1.8;margin:6px 0}
+.palort-orig{display:block;font-size:12.5px;font-weight:400;opacity:.65;margin-top:2px}
+.palneu{border-style:dashed}
+.palneu .pk-ic{font-size:1.6rem;opacity:.6}
+.pedlinks{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:-4px 0 10px}
+.pedlinks .btn-ghost{margin-top:0}
+.pedkarte{text-align:left}
+.pedkarte .due-line{text-align:center;margin-bottom:6px}
+.pedin{font:inherit;font-size:15px;width:100%;min-width:0;box-sizing:border-box;padding:8px 10px;border:1.5px solid var(--frost);border-radius:10px;background:transparent;color:inherit}
+.pedin:focus{outline:none;border-color:var(--gzhel)}
+.pedtitel{margin:12px 0 8px;font-weight:600}
+.pedic{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.pedic button{font-size:1.25rem;background:none;border:1.5px solid transparent;border-radius:10px;padding:3px 6px;cursor:pointer}
+.pedic button.on{border-color:var(--gzhel)}
+.pedliste{margin:10px 0}
+.pedrow{display:flex;gap:6px;align-items:center;margin:6px 0;padding:3px;border-radius:12px}
+.pedrow.on{background:var(--frost)}
+.pedrow b{flex:0 0 1.3em;text-align:center;opacity:.6}
+.pedrow .pedin{flex:1}
+.pedwort{flex:0 0 auto;max-width:42%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:inherit;font-size:15px;background:var(--card);border:1.5px solid var(--gzhel);color:inherit;border-radius:10px;padding:7px 10px;cursor:pointer}
+.pedwort.leer{border-style:dashed;opacity:.7;font-size:13px}
+.pedwort.fest{border:none;background:none;cursor:default;font-weight:600}
+.pedsuche{border-top:1px solid var(--frost);padding-top:10px;margin-top:6px}
+.pedsuche .pedin{margin:6px 0}
+#pedtreffer{display:flex;flex-direction:column;gap:4px}
+.pedtr{font:inherit;text-align:left;background:none;border:1px solid var(--frost);border-radius:10px;padding:7px 10px;cursor:pointer;color:inherit}
+.pedtr span{font-size:13px;opacity:.65}
 .pxmerk{font-size:13.5px;line-height:1.5;opacity:.9}
 .pal-ende{flex-direction:column;align-items:flex-start;gap:4px;margin-top:12px;text-align:left}
 .pe-st{font-size:13.5px}
@@ -5304,10 +5330,11 @@ function renderPalast(){
     return '<div class="palabschn"><b>'+titel+'</b> <span>'+durch+' / '+liste.length+' Orte</span><div class="sub">'+unter+'</div></div>'+
       '<div class="palgrid">'+liste.map(kachel).join('')+'</div>';
   };
-  const alt=SZENEN.filter(sz=>sz.th!=='date'&&sz.th!=='praep');
+  const alt=SZENEN.filter(sz=>sz.th!=='date'&&sz.th!=='praep'&&sz.th!=='eigen');
   const kacheln=
     abschnitt('💘 Fürs Date im März','Familie, Café, Nachrichten, Reise, Gesicht, Kleidung, Hotel, Gefühle, Komplimente – an jeder Station mit Geschlecht oder Formen, Beispielsatz und Merkhilfe.',SZENEN.filter(sz=>sz.th==='date'))+
     abschnitt('🧭 Präpositionen mit Fall','Alle 33 Präpositionen, die häufigsten zuerst. An jeder Station eine Präposition mit ihrem Fall, der Frage dazu und einem Beispiel – auf dem Rückweg tippst du sie und wählst den Fall.',SZENEN.filter(sz=>sz.th==='praep'))+
+    palEigeneAbschnitt(kachel)+
     abschnitt('🏠 Orte und Dinge','Nomen: an jeder Station liegt etwas.',alt.filter(sz=>!sz.a))+
     abschnitt('🏃 Handlungen','Verben: an jeder Station passiert etwas – und du bist es, der es tut.',alt.filter(sz=>sz.a==='v'))+
     abschnitt('🎨 Eigenschaften','Adjektive: an jeder Station ist etwas auf eine bestimmte Art.',alt.filter(sz=>sz.a==='a'));
@@ -5331,6 +5358,7 @@ function renderPalast(){
     '<b>2. Rundgang</b> – welches Wort lag wo?<br>'+
     '<b>3. Rückweg</b> – rückwärts, und diesmal tippst du.<br><br>'+
     '💡 Am besten wirkt ein Ort, den du <b>wirklich kennst</b>: Stell dir bei der Küche deine eigene Küche vor.<br><br>'+
+    '✏️ <b>Deine Orte:</b> Beim Einprägen kannst du jede Station nach einem echten Platz benennen – oder unter „Deine eigenen Orte“ einen ganz eigenen Weg mit Wörtern aus deinen Karten anlegen. Beides steckt im Backup.<br><br>'+
     '🔔 <b>Prüfung:</b> Ein gelernter Ort kommt nach <b>1 · 2 · 4 · 8 · 16 · 32 · 64</b> Tagen wieder. Dann gehst du ihn ohne Auswahl ab und tippst jedes Wort. '+
     'Sauber abgegangen heisst nächste Stufe, gestolpert heisst gleicher Abstand nochmal, verloren heisst zurück auf einen Tag.</div></details></div>'+
     pruefBox+schwBox+
@@ -5457,7 +5485,7 @@ function palEinpraegen(){
   const tipp=pool[(palS.bild+k)%pool.length];
   $('#view-lernen').innerHTML=palKopf(k+1,8,'1 · Einprägen')+
     palPunkte(k)+
-    '<div class="palort">📍 Station '+(k+1)+' · '+esc(ort)+'</div>'+
+    '<div class="palort">📍 Station '+(k+1)+' · '+palOrtHtml(palS.sz,k)+'</div>'+
     '<div class="palbild">'+bild+'</div>'+
     '<div class="word" style="font-size:1.9rem">'+acc(esc(w.r))+
     ' <button class="palspk" onclick="speak(\''+String(w.r).replace(/\'/g,'')+'\')">🔊</button></div>'+
@@ -5465,6 +5493,7 @@ function palEinpraegen(){
     '<div class="mean">'+esc(w.d)+'</div>'+
     (palS.sz.st[k][2]?palExtra(palS.sz,k):'<div class="paltipp">🎨 '+esc(tipp)+'</div>')+
     '<div class="grade on grade1"><button class="g-k" onclick="palWeiter()">'+(k<7?'Nächste Station →':'Zum Rundgang →')+'</button></div>'+
+    '<button class="btn-ghost" onclick="palBearbeiten(\''+palS.sz.id+'\')">✏️ '+(palS.sz.th==='eigen'?'Ort bearbeiten':'Stationen nach deinen Orten benennen')+'</button>'+
     '</div>';
   if(sndOn())speak(w.r);
 }
@@ -5488,7 +5517,7 @@ function palRundgang(){
   palS.opts=reihe;palS.antwort=false;
   $('#view-lernen').innerHTML=palKopf(Math.min(palS.i+1,palS.q.length),palS.q.length,'2 · Rundgang')+
     palPunkte(k)+
-    '<div class="palort">📍 Station '+(k+1)+' · '+esc(ort)+'</div>'+
+    '<div class="palort">📍 Station '+(k+1)+' · '+palOrtHtml(palS.sz,k)+'</div>'+
     '<div class="qlabel">'+palFrage(palS.sz)+'</div>'+
     '<div class="opts palopts">'+reihe.map(j=>'<button class="opt opt-ru" data-j="'+j+'">'+acc(esc(palS.ws[j].r))+'</button>').join('')+'</div>'+
     '<div id="palfb"></div></div>';
@@ -5522,7 +5551,7 @@ function palRueckweg(){
   const e=palS.pruef?palEintrag(palS.sz.id):null;
   $('#view-lernen').innerHTML=palKopf(palS.i+1,8,palS.pruef?'🔔 Prüfung · Stufe '+(e.st+1):'3 · Rückweg')+
     palPunkte(k)+
-    '<div class="palort">📍 Station '+(k+1)+' · '+esc(ort)+'</div>'+
+    '<div class="palort">📍 Station '+(k+1)+' · '+palOrtHtml(palS.sz,k)+'</div>'+
     '<div class="qlabel">'+(palS.pruef?'Geh den Rundgang im Kopf ab – ':'Rückwärts zurück – ')+palFrage(palS.sz).replace(/^W/,'w')+
       (palS.sz.a==='a'?' <span style="opacity:.6">(Grundform auf -ый/-ий/-ой)</span>':'')+'</div>'+
     '<div id="paltipp"></div>'+
@@ -5597,14 +5626,166 @@ function palFertig(){
     '<div class="sumbox"><b>'+ps.hinOk+' / 8</b><span>Rundgang auf Anhieb</span></div>'+
     '<div class="sumbox"><b>'+ps.rueckOk+' / 8</b><span>rückwärts getippt</span></div>'+
     '</div>'+
-    '<div class="palroute pal-ende">'+ps.sz.st.map((x,k)=>'<span class="pe-st"><b>'+(k+1)+'</b> '+esc(x[0])+': '+acc(esc(ps.ws[k].r))+'</span>').join('')+'</div>'+
+    '<div class="palroute pal-ende">'+ps.sz.st.map((x,k)=>'<span class="pe-st"><b>'+(k+1)+'</b> '+esc(palOrt(ps.sz,k))+': '+acc(esc(ps.ws[k].r))+'</span>').join('')+'</div>'+
     (neu.length?'<div class="sub" style="text-align:left;margin-top:10px">📥 <b>'+neu.length+'</b> '+(neu.length===1?'Wort ist':'Wörter sind')+' neu im Zyklus und kommen ab morgen in der Wiederholung. Sie zählen zu deinen neuen Wörtern von heute.</div>':'')+
     '<div class="sub" style="text-align:left;margin-top:10px">🧠 Der eigentliche Trick kommt morgen: Geh den Rundgang einmal <b>ohne App</b> im Kopf ab – vorwärts und rückwärts. Was dann noch an seiner Station liegt, sitzt.</div>'+
     '<div class="sub" style="text-align:left;margin-top:6px">🔔 Die App fragt den Ort <b>'+palWann(S.szenen[ps.sz.id].f)+'</b> ab – danach in wachsenden Abständen: 1 · 2 · 4 · 8 · 16 · 32 · 64 Tage.</div>'+
     (naechste?'<button class="btn btn-primary" onclick="startPalast(\''+naechste.id+'\')">Nächster Ort: '+naechste.ic+' '+esc(naechste.de)+'</button><br>':'')+
     '<button class="btn-ghost" onclick="startPalast(\''+ps.sz.id+'\')">Diesen Ort wiederholen</button><br>'+
+    '<button class="btn-ghost" onclick="palBearbeiten(\''+ps.sz.id+'\')">✏️ '+(ps.sz.th==='eigen'?'Ort bearbeiten':'Stationen nach deinen Orten benennen')+'</button><br>'+
     palSchwKnopf()+
     '<button class="btn-ghost" onclick="renderPalast()">Alle Orte</button></div>';
+}
+
+/* --- Eigene Stationsnamen und eigene Orte ---
+   S.palNamen[ortId] = acht Namen (leer = Originalname). Bei Präpositionen bleibt
+   die Original-Szene mit dem Schlüsselwort klein darunter stehen.
+   S.eigeneOrte = [{id,th:'eigen',t,de,ic,st:[[Station, Wort]…8]}] – die Wörter
+   kommen aus den vorhandenen Karten, damit Betonung und Formen stimmen. */
+const PAL_EIGEN_IC=['🏡','🏢','🚶','🛒','☕','🚇','🌲','🏋️','🎓','💼'];
+let palEd=null;
+const palAttr=x=>esc(x).replace(/"/g,'&quot;');
+function palOrt(sz,k){const e=(S.palNamen||{})[sz.id];return e&&e[k]?e[k]:sz.st[k][0]}
+function palOrtHtml(sz,k){
+  const e=(S.palNamen||{})[sz.id],eigen=e&&e[k];
+  return esc(eigen||sz.st[k][0])+(eigen&&sz.a==='p'?'<span class="palort-orig">'+esc(sz.st[k][0])+'</span>':'');
+}
+function palEigeneEinhaengen(){
+  for(let i=SZENEN.length-1;i>=0;i--)if(SZENEN[i].th==='eigen')SZENEN.splice(i,1);
+  (S.eigeneOrte||[]).forEach(o=>SZENEN.push(o));
+}
+function palEigeneAbschnitt(kachel){
+  const eig=SZENEN.filter(sz=>sz.th==='eigen');
+  const durch=eig.filter(sz=>(S.szenen||{})[sz.id]).length;
+  return '<div class="palabschn"><b>🗺️ Deine eigenen Orte</b> <span>'+durch+' / '+eig.length+' Orte</span>'+
+    '<div class="sub">Ein Weg durch einen Ort, den du wirklich kennst – acht Stationen, an jeder ein Wort aus deinen Karten.</div></div>'+
+    '<div class="palgrid">'+eig.map(kachel).join('')+
+    '<button class="palkachel palneu" onclick="palBearbeiten()"><span class="pk-ic">＋</span><span class="pk-t">Eigener Ort</span><span class="pk-d">8 Stationen, 8 Wörter</span></button></div>'+
+    (eig.length?'<div class="pedlinks">'+eig.map(sz=>'<button class="btn-ghost" onclick="palBearbeiten(\''+sz.id+'\')">✏️ '+esc(sz.t)+'</button>').join('')+'</div>':'');
+}
+function palBearbeiten(id){
+  const sz=id?SZENEN.find(x=>x.id===id):null;
+  if(id&&!sz){renderPalast();return}
+  const eigen=!sz||sz.th==='eigen';
+  const namen=sz&&!eigen?((S.palNamen||{})[sz.id]||[]):null;
+  palEd={id:sz?sz.id:null,eigen,lauf:!!palS,
+    t:eigen&&sz?sz.t:'',ic:eigen&&sz?sz.ic:PAL_EIGEN_IC[0],
+    st:sz?sz.st.map((x,k)=>[eigen?x[0]:(namen[k]||''),x[1]]):[0,1,2,3,4,5,6,7].map(()=>['','']),
+    slot:0,q:''};
+  palEdRender();window.scrollTo(0,0);
+}
+function palEdRender(){
+  const e=palEd,sz=e.id?SZENEN.find(x=>x.id===e.id):null;
+  const zeilen=e.st.map((x,k)=>{
+    const w=x[1]?palKarte(x[1]):null;
+    const wort=e.eigen
+      ?'<button class="pedwort'+(w?'':' leer')+'" onclick="palEdSlot('+k+')">'+(w?acc(esc(w.r)):'Wort wählen')+'</button>'
+      :'<span class="pedwort fest">'+(w?acc(esc(w.r)):'')+'</span>';
+    return '<div class="pedrow'+(e.eigen&&e.slot===k?' on':'')+'" data-k="'+k+'"><b>'+(k+1)+'</b>'+
+      '<input class="pedin" value="'+palAttr(x[0])+'" maxlength="60" placeholder="'+palAttr(e.eigen?'z. B. meine Haustür':sz.st[k][0])+'"'+
+      ' oninput="palEd.st['+k+'][0]=this.value"'+(e.eigen?' onfocus="palEdSlot('+k+',1)"':'')+'>'+wort+'</div>';
+  }).join('');
+  const kopf=e.eigen
+    ?'<div class="due-line">'+(e.id?'✏️ Eigenen Ort bearbeiten':'＋ Eigener Ort')+'</div>'+
+     '<div class="sub" style="text-align:left">Nimm einen Ort, den du wirklich kennst – deine Wohnung, den Weg zur Arbeit, dein Lieblingscafé. Acht Stationen in der Reihenfolge, in der du sie abgehst, und an jede ein Wort aus deinen Karten.</div>'+
+     '<input class="pedin pedtitel" value="'+palAttr(e.t)+'" maxlength="40" placeholder="Name des Orts, z. B. Meine Wohnung" oninput="palEd.t=this.value">'+
+     '<div class="pedic">'+PAL_EIGEN_IC.map(ic=>'<button class="'+(ic===e.ic?'on':'')+'" onclick="palEd.ic=\''+ic+'\';palEdRender()">'+ic+'</button>').join('')+'</div>'
+    :'<div class="due-line">✏️ '+sz.ic+' '+acc(esc(sz.t))+'</div>'+
+     '<div class="sub" style="text-align:left">Gib jeder Station den Namen eines echten Platzes, den du vor Augen hast – z. B. „neben meiner Kaffeemaschine“. Leer lassen heißt: der Originalname bleibt.'+
+     (sz.a==='p'?' Die Szene mit dem Schlüsselwort (z. B. „MIT dir essen“) bleibt klein darunter stehen.':'')+'</div>';
+  const suche=e.eigen
+    ?'<div class="pedsuche"><div class="sub" id="pedlab">Wort für <b>Station '+(e.slot+1)+'</b> – russisch oder deutsch suchen:</div>'+
+     '<input class="pedin" id="pedq" value="'+palAttr(e.q)+'" placeholder="z. B. Tür oder дверь" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="palEd.q=this.value;palEdTreffer()">'+
+     '<div id="pedtreffer"></div></div>':'';
+  $('#view-lernen').innerHTML='<div class="card pedkarte">'+kopf+'<div class="pedliste">'+zeilen+'</div>'+suche+
+    '<div id="pedmsg"></div>'+
+    '<div style="text-align:center"><button class="btn btn-primary" onclick="palEdSpeichern()">Speichern</button><br>'+
+    (!e.eigen&&(S.palNamen||{})[e.id]?'<button class="btn-ghost" onclick="palEdOriginal()">Originalnamen wiederherstellen</button><br>':'')+
+    (e.eigen&&e.id?'<button class="btn-ghost" onclick="palEdLoeschen()">🗑️ Ort löschen</button><br>':'')+
+    '<button class="btn-ghost" onclick="palEdZurueck()">Abbrechen</button></div></div>';
+  if(e.eigen)palEdTreffer();
+}
+/* Station für die Wortsuche wählen; still = nur markieren (Fokus im Namensfeld behalten) */
+function palEdSlot(k,still){
+  palEd.slot=k;
+  if(still){
+    document.querySelectorAll('.pedrow').forEach(r=>r.classList.toggle('on',+r.dataset.k===k));
+    const l=$('#pedlab');if(l)l.innerHTML='Wort für <b>Station '+(k+1)+'</b> – russisch oder deutsch suchen:';
+    return;
+  }
+  palEdRender();
+  const q=$('#pedq');if(q){q.focus();q.scrollIntoView({block:'center'})}
+}
+function palEdTreffer(){
+  const box=$('#pedtreffer');if(!box)return;
+  const n=x=>String(x||'').toLowerCase().replace(/\u0301/g,'').replace(/ё/g,'е').trim();
+  const q=n(palEd.q);
+  if(q.length<2){box.innerHTML='<div class="sub" style="opacity:.6">Ab zwei Buchstaben erscheinen Vorschläge.</div>';return}
+  const seen=new Set(),hits=[];
+  for(const w of allWords()){
+    const r=n(w.r);
+    if(seen.has(r))continue;
+    const d=n(w.d);
+    if(r.includes(q)||d.includes(q)){seen.add(r);hits.push({w,vorn:r.startsWith(q)||d.startsWith(q)||d.split(/[ ,;(]+/).includes(q)})}
+    if(hits.length>=60)break;
+  }
+  hits.sort((a,b)=>b.vorn-a.vorn);
+  box.innerHTML=hits.length
+    ?hits.slice(0,8).map(h=>'<button class="pedtr" onclick="palEdWahl('+h.w.i+')">'+acc(esc(h.w.r))+' <span>'+esc(h.w.d)+'</span></button>').join('')
+    :'<div class="sub">Kein Wort gefunden – nur Wörter aus deinen Karten gehen.</div>';
+}
+function palEdWahl(i){
+  const w=allWords().find(x=>x.i===i);if(!w)return;
+  const e=palEd,doppelt=e.st.findIndex((x,k)=>k!==e.slot&&x[1]&&normRu(x[1])===normRu(w.r));
+  if(doppelt>=0){$('#pedmsg').innerHTML='<div class="sub" style="color:#8A2236">'+acc(esc(w.r))+' liegt schon an Station '+(doppelt+1)+'.</div>';return}
+  e.st[e.slot][1]=w.r;e.q='';
+  const frei=e.st.findIndex(x=>!x[1]);
+  if(frei>=0)e.slot=frei;
+  palEdRender();
+  const q=$('#pedq');if(q&&frei>=0)q.focus();
+}
+function palEdZurueck(){
+  const lauf=palEd&&palEd.lauf;palEd=null;
+  if(lauf&&palS)palRender();else renderPalast();
+}
+function palEdOriginal(){
+  if(S.palNamen)delete S.palNamen[palEd.id];
+  save(true);palEd.st.forEach(x=>x[0]='');palEdRender();
+}
+function palEdSpeichern(){
+  const e=palEd,fehler=t=>{$('#pedmsg').innerHTML='<div class="sub" style="color:#8A2236;text-align:center">'+t+'</div>'};
+  const st=e.st.map(x=>[String(x[0]||'').trim().slice(0,60),x[1]]);
+  if(!e.eigen){
+    if(!S.palNamen)S.palNamen={};
+    if(st.some(x=>x[0]))S.palNamen[e.id]=st.map(x=>x[0]);else delete S.palNamen[e.id];
+    save(true);palEdZurueck();return;
+  }
+  const t=String(e.t||'').trim().slice(0,40);
+  if(!t)return fehler('Gib dem Ort noch einen Namen.');
+  const leer=st.findIndex(x=>!x[0]);if(leer>=0)return fehler('Station '+(leer+1)+' braucht noch einen Namen.');
+  const ohne=st.findIndex(x=>!x[1]);if(ohne>=0)return fehler('Station '+(ohne+1)+' braucht noch ein Wort.');
+  if(new Set(st.map(x=>normRu(x[1]))).size<8)return fehler('Jedes Wort darf nur einmal vorkommen.');
+  if(!S.eigeneOrte)S.eigeneOrte=[];
+  let o=e.id&&S.eigeneOrte.find(x=>x.id===e.id);
+  if(o){
+    /* Andere Wörter: der Ort wird neu gelernt, sonst prüft die App Wörter ab, die nie eingeprägt wurden. */
+    if(o.st.some((x,k)=>normRu(x[1])!==normRu(st[k][1]))&&S.szenen)delete S.szenen[o.id];
+    o.t=t;o.ic=e.ic;o.st=st;
+  }else{
+    o={id:'e'+Date.now().toString(36),th:'eigen',t,de:'Dein eigener Ort',ic:e.ic,st};
+    S.eigeneOrte.push(o);
+  }
+  palEigeneEinhaengen();save(true);
+  palEd=null;palS=null;palSichern();renderPalast();
+}
+function palEdLoeschen(){
+  const e=palEd,o=(S.eigeneOrte||[]).find(x=>x.id===e.id);if(!o)return;
+  if(!confirm('„'+o.t+'“ wirklich löschen? Der Ort und sein Lernstand sind dann weg (die Wörter bleiben in deinen Karten).'))return;
+  S.eigeneOrte=S.eigeneOrte.filter(x=>x.id!==o.id);
+  if(S.szenen)delete S.szenen[o.id];
+  Object.keys(S.palWack||{}).forEach(k=>{if(S.palWack[k].s===o.id)delete S.palWack[k]});
+  palEigeneEinhaengen();save(true);
+  palEd=null;palS=null;palSichern();renderPalast();
 }
 
 /* --- Laufenden Rundgang sichern ---
@@ -5700,7 +5881,7 @@ function palSchwachFrage(){
   palS.sz=it.sz;palS.antwort=false;
   $('#view-lernen').innerHTML=palKopf(Math.min(palS.i+1,palS.q.length),palS.q.length,'🎯 Unsichere Wörter')+
     palPunkte(it.k)+
-    '<div class="palort">📍 Station '+(it.k+1)+' · '+esc(it.sz.st[it.k][0])+'</div>'+
+    '<div class="palort">📍 Station '+(it.k+1)+' · '+palOrtHtml(it.sz,it.k)+'</div>'+
     '<div class="qlabel">'+palFrage(it.sz)+(it.sz.a==='a'?' <span style="opacity:.6">(Grundform auf -ый/-ий/-ой)</span>':'')+'</div>'+
     '<div id="paltipp"></div>'+
     '<div class="type-row"><input id="palInp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="по-русски …">'+
@@ -5761,7 +5942,7 @@ function palSchwFertig(){
   $('#view-lernen').innerHTML='<div class="hero"><div class="done-mark">🎯</div>'+
     '<div class="due-line">'+ps.ok+' von '+ges+' sauber</div>'+
     '<div class="sub">'+(rest?'In deinen Orten wackeln noch <b>'+rest+'</b> Wörter.':'Alles, was gewackelt hat, steht wieder an seiner Station.')+'</div>'+
-    '<div class="palroute pal-ende">'+ps.liste.map((x,j)=>'<span class="pe-st">'+(ps.falsch[j]?'✗':ps.tipp[j]?'💡':'✓')+' '+x.sz.ic+' '+esc(x.sz.st[x.k][0])+': '+acc(esc(x.w.r))+'</span>').join('')+'</div>'+
+    '<div class="palroute pal-ende">'+ps.liste.map((x,j)=>'<span class="pe-st">'+(ps.falsch[j]?'✗':ps.tipp[j]?'💡':'✓')+' '+x.sz.ic+' '+esc(palOrt(x.sz,x.k))+': '+acc(esc(x.w.r))+'</span>').join('')+'</div>'+
     '<div class="sub" style="text-align:left;margin-top:10px">Was sauber kam, gilt als sicher. Was daneben ging oder nur mit Tipp kam, bleibt auf der Liste und kommt morgen auch als Karte.</div>'+
     (rest?'<button class="btn btn-primary" onclick="startPalSchwach()">Nächste Runde</button><br>':'')+
     '<button class="btn-ghost" onclick="renderPalast()">Alle Orte</button></div>';
@@ -5801,7 +5982,7 @@ function palPruefFertig(){
     '<div class="sub">'+text+'</div>'+
     leiter+
     '<div class="sub">Nächste Prüfung: <b>'+palWann(e.f)+'</b>'+(PAL_STUFEN[e.st]>1?' ('+PAL_STUFEN[e.st]+' Tage)':'')+'</div>'+
-    '<div class="palroute pal-ende">'+ps.sz.st.map((x,k)=>'<span class="pe-st">'+(ps.rueckFalsch[k]?'✗':ps.tipp[k]?'💡':'✓')+' <b>'+(k+1)+'</b> '+esc(x[0])+': '+acc(esc(ps.ws[k].r))+'</span>').join('')+'</div>'+
+    '<div class="palroute pal-ende">'+ps.sz.st.map((x,k)=>'<span class="pe-st">'+(ps.rueckFalsch[k]?'✗':ps.tipp[k]?'💡':'✓')+' <b>'+(k+1)+'</b> '+esc(palOrt(ps.sz,k))+': '+acc(esc(ps.ws[k].r))+'</span>').join('')+'</div>'+
     (verloren.length?'<div class="sub" style="text-align:left;margin-top:10px">📥 '+verloren.map(w=>acc(esc(w.r))).join(', ')+' '+(verloren.length===1?'kommt':'kommen')+' morgen auch als Karte in СЛОВА́.</div>':'')+
     (naechste?'<button class="btn btn-primary" onclick="startPalPruef(\''+naechste.id+'\')">Nächste Prüfung: '+naechste.ic+' '+esc(naechste.de)+'</button><br>':'')+
     (urteil==='zurueck'?'<button class="'+(naechste?'btn-ghost':'btn btn-primary')+'" onclick="startPalast(\''+ps.sz.id+'\')">Ort neu einprägen</button><br>':'')+
@@ -6567,7 +6748,8 @@ $('#resetBtn').onclick=()=>{
 };
 
 $('#bakMake').onclick=async()=>{
-  const data=JSON.stringify({v:4,prog:S.prog,streak:S.streak,lastDay:S.lastDay,frzDay:S.frzDay,nt:S.nt,set:S.set,extras:S.extras,days:S.days,game:S.game,abc:S.abc,mnem:S.mnem,modeStats:S.modeStats});
+  const data=JSON.stringify({v:5,prog:S.prog,streak:S.streak,lastDay:S.lastDay,frzDay:S.frzDay,nt:S.nt,set:S.set,extras:S.extras,days:S.days,game:S.game,abc:S.abc,mnem:S.mnem,modeStats:S.modeStats,
+    szenen:S.szenen||{},palWack:S.palWack||{},palNamen:S.palNamen||{},eigeneOrte:S.eigeneOrte||[]});
   $('#bakBox').value=data;
   let copied=false;
   try{await navigator.clipboard.writeText(data);copied=true}catch(e){$('#bakBox').select()}
@@ -6593,6 +6775,12 @@ $('#bakLoad').onclick=()=>{
     S.frzDay=d.frzDay||null;
     S.mnem=d.mnem||{};
     S.modeStats=d.modeStats||{};
+    /* Palast: ältere Backups (v4) haben ihn nicht – dann bleibt der jetzige Stand. */
+    if(d.szenen)S.szenen=d.szenen;
+    if(d.palWack)S.palWack=d.palWack;
+    if(d.palNamen)S.palNamen=d.palNamen;
+    if(Array.isArray(d.eigeneOrte))S.eigeneOrte=d.eigeneOrte;
+    palS=null;palSichern();palEigeneEinhaengen();
     migrateProg();
     save(true);
     $('#streakN').textContent=dispStreak();
@@ -6660,6 +6848,7 @@ function buildAppNav(cur){
   });
   bridgeHinweis();   /* was СЕРИА́Л hinterlegt hat, wandert beim Start herein */
   /* Hat das Handy die Seite mitten im Rundgang beendet, geht es dort weiter. */
+  palEigeneEinhaengen();
   if(palLaden())palRender();else renderHome();
   /* Auch abholen, wenn СЕРИА́Л in einem anderen Tab weiterläuft und man zurückwechselt */
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){bridgeHinweis();if(!sess&&!radio&&$('#homeHero'))renderHome()}});
